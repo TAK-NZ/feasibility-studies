@@ -24,6 +24,7 @@ A "connection" is a TLS 1.2 client handshake to port 8089 from inside the task w
 | C6 | 50 simultaneous new connections with a valid certificate against the responder. | All accepted, and the slowest handshake is under 5 s. |
 | C7 | The responder can sign with a KMS key. | One OCSP response signed through `kms:Sign` verifies with `openssl ocsp -VAfile`; latency recorded (p50 and p95 of 50 requests). |
 | C8 | Two Enrollment CA generations can be served. | Revoked and valid certificates of both CA 01 and CA 02 answered correctly. |
+| C9 | Port 8443 with `ocsp.enable=true` set only in the API JVM (a `java.security.properties` file, no TAK Server code change; added after C5 showed 8443 sends no OCSP request, following an independent reading of `ServerConfiguration.java`). | A revoked certificate is refused on 8443 within 30 s of the index change, no restart after the change. |
 
 Go (build it): C1, C2, C4, C6, C7 and C8 pass. Go with conditions: C1 and C2 pass and the other failures have a stated workaround. No-go: C1 or C2 fails.
 
