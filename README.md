@@ -9,6 +9,7 @@ Each study gets its own folder. It states the question and the pass/fail criteri
 | Folder | Question | Verdict | Date |
 |---|---|---|---|
 | [drift-hindcast](drift-hindcast) | Is an OpenDrift ocean drift and search-area service for New Zealand SAR worth building on free data only (Copernicus Marine currents, GFS and ECMWF winds)? | **No-go as specified.** The model beat the hand-calculation baseline by 23.6% at 24 h (target: 30%). The 95% contour held 92% of observed endpoints, but only after a tuned layer outside OpenDrift. See the report. | 2026-11 |
+| [ocsp-revocation](ocsp-revocation) | Can TAK Server refuse a revoked client certificate within seconds, without a restart, by using OCSP next to the CRL, with the Enrollment CA key in AWS KMS? | **Go, with conditions.** Revoked certificates were refused 29 to 38 ms after the change on ports 8089 and 8443. A stopped or hung responder lets them in, so the CRL stays as backup. See the report. | 2026-12 |
 
 ## Adding a study
 

@@ -77,7 +77,7 @@ The criterion (all accepted, slowest handshake under 5 s) was not met, and the c
 - The claim in the handoff that OCSP gives `unknown` for serials not in the index was seen with `openssl ocsp`; the Go responder answers `good`.
 
 ## Cost
-`kms:Sign` is one call per OCSP request, so one per new connection with a certificate that has the address. KMS bills about USD 0.03 per 10 000 requests, so a TAK server with 100 reconnects per hour makes about 70 000 a month, about USD 0.21.
+`kms:Sign` is one call per OCSP request, so one per new connection with a certificate that has the address. KMS lists about USD 0.03 per 10 000 requests in most regions (not checked for ap-southeast-6), so a TAK server with 100 new connections per hour makes about 72 000 requests a month, about USD 0.22.
 
 ## Test bed state
 After the test, `CoreConfig.xml` was restored, the three TAK Server JVMs were restarted without the API property, the responder was stopped, the key files and the responder binary were removed, and the uploaded binary was removed from the Dev config bucket. The test certificates (30 days, not revoked: `spk-n`, `spk-p`, `spk-q`, `spk-m`, `spk-l`, `spk-e`, `spk-c-noaia`) remain valid until they expire but their private keys are gone. The task was not replaced.
