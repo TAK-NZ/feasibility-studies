@@ -68,6 +68,15 @@ The criterion (all accepted, slowest handshake under 5 s) was not met, and the c
 6. **Set short OCSP time-outs** in the TAK Server JVMs if the stall test is a concern (untested).
 7. **Revocation script** also drops the live connection through the API, as in C4.
 
+## Build check on Dev (after the study)
+The build is `TAK-NZ/tak-infra`, branch `feature/enrollment-ocsp` (responder in the enrollment signer, address in the certificates, `enableOCSP`, the API JVM property, `revoke-cert.sh` dropping live connections, alarm `OcspResponderUnhealthy`). It was checked on the same Dev task, with the image built from that branch and `PKI_ENROLLMENT_OCSP=1`:
+- The task shows `enableOCSP="true"` on the main `<tls>` element, `ocsp.enable=true` in `/opt/tak/ocsp-api.security`, `-Djava.security.properties=/opt/tak/ocsp-api.security` on the API JVM, the signer started with `-ocsp-ca` for Enrollment CA 02 (its KMS key and its index), and port 2560 open on the loopback address.
+- Three certificates issued by the real signer with the request that TAK Server's WSTEPClient sends (`scripts/22-enrol-signer.sh`) carry `Authority Information Access: OCSP - URI:http://127.0.0.1:2560` and the channels key usage. This is the first test of C2 and C1 with certificates from the signer and not from `kms-ca.sh sign`.
+- With one of them held open on port 8089, `/opt/tak/scripts/revoke-cert.sh <cert> --reason keyCompromise --no-restart` (`scripts/23-e2e-revoke.sh`) wrote the CRL and the index, said "OCSP: new connections with this certificate are refused from now on" and "dropped 1 live connection(s)", and returned after 11.3 s (the CRL signing through KMS and the API calls). After it: a new connection with that certificate was refused with `certificate revoked` on 8089 and `certificate unknown` on 8443; the two other certificates were accepted on both ports; the held connection was closed. The TAK Server JVMs had not been restarted (all 20 min old).
+- The health probe of the start script (an OCSP request for a serial that was never issued, verified against the current Enrollment CA) printed `Response verify OK`.
+Not repeated in the build check: the responder down or hung, 50 simultaneous handshakes, a second CA. The unit tests cover the second CA, the index change and the cache.
+- The CloudFormation deploy of the branch failed on Dev in the `WebTakOidcSetup` custom resource (its Lambda could not reach `account.dev.tak.nz`, ETIMEDOUT, unrelated to this change) and rolled back, so the Dev task runs a task definition that was registered by hand from the pushed image (revision 27: the old settings plus `PKI_ENROLLMENT_OCSP=1`). The CDK part (the setting, the alarm) is covered by unit tests and a `cdk diff` that shows only the alarm and the task definition; it has not been deployed.
+
 ## Limitations
 - One task, one TAK Server version (5.8-RELEASE-103), loopback only, and handshakes from `openssl s_client` and Python, not from ATAK, WinTAK or CloudTAK.
 - Certificates were made with `kms-ca.sh sign`, not by the enrollment signer. The signer change (item 1) was not written or tested.
