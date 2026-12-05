@@ -1,0 +1,22 @@
+== run 2: entrypoint waits until the discovery name resolves to the node's own address; security group still allows only 47500 and 47100
+Tasks 6b878251edfe (10.0.2.211) and 739fe9ac488e (10.0.3.249), observed 21:22 to 21:28 UTC.
+
+task 6b87 (started first)
+  DNS 21:22:13 ignite.ignite-spike.local -> 10.0.2.211
+  STUDY 21:22:14 own address 10.0.2.211 is in DNS after 21 s
+  [21:22:17] Topology snapshot [ver=1, servers=1, clients=0 ...]          <- formed a cluster of one
+task 739f (started 36 s later)
+  DNS 21:22:21 -> 10.0.2.211 ; DNS 21:22:51 -> 10.0.2.211 10.0.3.249
+  STUDY 21:22:51 own address 10.0.3.249 is in DNS after 30 s
+  no Topology snapshot line, no "Failed to connect" line, for more than 5 minutes
+  task 6b87 never logged an incoming join request from 739f (only my own probe connections to port 47500)
+
+Thread dump of the JVM of 739f at 21:25:50 (jcmd Thread.print), main thread:
+  at java.net.Socket.connect
+  at org.apache.ignite.spi.discovery.tcp.TcpDiscoverySpi.openSocket(TcpDiscoverySpi.java:1605)
+  at org.apache.ignite.spi.discovery.tcp.ServerImpl.sendMessageDirectly(ServerImpl.java:1488)
+  at org.apache.ignite.spi.discovery.tcp.ServerImpl.sendJoinRequestMessage(ServerImpl.java:1319)
+  at org.apache.ignite.spi.discovery.tcp.ServerImpl.joinTopology(ServerImpl.java:1137)
+  state RUNNABLE in NioSocketImpl.timedFinishConnect, elapsed 183 s
+
+From inside the task: bash /dev/tcp to 10.0.2.211:47500, :47100 and 10.0.3.249:47500, :47100 all open.
