@@ -1,0 +1,17 @@
+== freeze with a client joining 22:32:57 UTC: victim 8a968e6186bf41c2aca4339a5005fe2e, survivor a324740ac8e74b6eb8df7336c9ac62db, failure detection timeout 30 s
+22:33:02 client task 6a583bb01be04777bff9694f41d9336b
+frozen
+22:33:43 FROZEN
+== client
+CLIENT 22:33:39.535 starting, discovery ignite.ignite-spike.local:47500..47600, networkaddress.cache.ttl=null
+CLIENT 22:34:15.233 JOINED in 35698 ms: servers=1 clients=2
+CLIENT 22:34:15.621 PUT keyF=from-keyF@22:34:15.533
+CLIENT 22:34:15.622 GET keyF=from-keyF@22:34:15.533
+CLIENT 22:34:15.739 TOPOLOGY servers=1 [[10.0.3.175, 127.0.0.1]] clients=2 cacheSize=2
+== survivor
+[22:31:20] Topology snapshot [ver=5, locNode=f9250409, servers=2, clients=1, state=ACTIVE, CPUs=6, offheap=0.8GB, heap=2
+[22:34:12] Topology snapshot [ver=6, locNode=f9250409, servers=1, clients=1, state=ACTIVE, CPUs=4, offheap=0.4GB, heap=1
+[22:34:12] Topology snapshot [ver=7, locNode=f9250409, servers=1, clients=2, state=ACTIVE, CPUs=6, offheap=0.4GB, heap=1
+DEACTIVATING
+RUNNING
+DONE

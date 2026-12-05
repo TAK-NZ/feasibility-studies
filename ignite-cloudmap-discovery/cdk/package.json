@@ -1,0 +1,15 @@
+{
+  "name": "ignite-cloudmap-discovery-cdk",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Throwaway stack for the ignite-cloudmap-discovery feasibility study",
+  "scripts": { "synth": "cdk synth", "deploy": "cdk deploy --require-approval never", "destroy": "cdk destroy --force" },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "aws-cdk": "^2.1149.0",
+    "aws-cdk-lib": "^2.278.0",
+    "constructs": "^10.8.1",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.9.3"
+  }
+}

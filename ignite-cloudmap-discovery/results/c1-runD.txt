@@ -1,0 +1,13 @@
+--- e72e5909751b4007a45f9275ed98b0c8
+DNS 21:42:27.109 ignite.ignite-spike.local -> (no answer)
+STUDY 21:42:42.204 own address 10.0.3.225 is in DNS after 15 s
+STUDY started 21:42:42.205 own address 10.0.3.225
+DNS 21:42:42.216 ignite.ignite-spike.local -> 10.0.2.125 10.0.3.225 
+[21:42:49] Topology snapshot [ver=1, locNode=fb8d8b49, servers=1, clients=0, state=ACTIVE, CPUs=2, offheap=0.4GB, heap=1.0GB]
+[21:42:49] Topology snapshot [ver=2, locNode=fb8d8b49, servers=2, clients=0, state=ACTIVE, CPUs=4, offheap=0.8GB, heap=2.0GB]
+--- f30df572f5ce43d2a4cf0d80cdb92ead
+DNS 21:42:26.411 ignite.ignite-spike.local -> (no answer)
+STUDY 21:42:41.491 own address 10.0.2.125 is in DNS after 15 s
+STUDY started 21:42:41.492 own address 10.0.2.125
+DNS 21:42:41.501 ignite.ignite-spike.local -> 10.0.2.125 10.0.3.225 
+[21:42:51] Topology snapshot [ver=2, locNode=55aac7f5, servers=2, clients=0, state=ACTIVE, CPUs=4, offheap=0.8GB, heap=2.0GB]

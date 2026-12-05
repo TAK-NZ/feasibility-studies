@@ -9,7 +9,7 @@ Each study gets its own folder. It states the question and the pass/fail criteri
 | Folder | Question | Verdict | Date |
 |---|---|---|---|
 | [drift-hindcast](drift-hindcast) | Is an OpenDrift ocean drift and search-area service for New Zealand SAR worth building on free data only (Copernicus Marine currents, GFS and ECMWF winds)? | **No-go as specified.** The model beat the hand-calculation baseline by 23.6% at 24 h (target: 30%). The 95% contour held 92% of observed endpoints, but only after a tuned layer outside OpenDrift. See the report. | 2026-11 |
-
+| [ignite-cloudmap-discovery](ignite-cloudmap-discovery) | Can Apache Ignite 2.18.0 server nodes on ECS Fargate form a cluster, and keep it after a task is replaced, with only `TcpDiscoveryVmIpFinder` pointed at an AWS Cloud Map DNS name, and can TAK-style client nodes find them the same way? | **Go, with three conditions.** It does not work with stock settings: a node must wait until its own address is in DNS, the security group must allow the full port ranges, and the failure detection timeout decides how long a frozen server blocks joins (541 s at 600 s, 36 s at 30 s). Each shown by a failing and a passing run. Two nodes, a stand-in client, no TAK Server process. See the report. | 2026-12 |
 ## Adding a study
 
 1. Create a folder named after the topic, in lowercase with hyphens.

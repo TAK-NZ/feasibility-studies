@@ -1,0 +1,15 @@
+== C1 21:13:49
+task 2dd15ce4be2f4f09a38f24f70a110929
+task d7e005b2a8c1486695aa38db8f3e5b4c
+2dd15ce4be2f4f09a38f24f70a110929	10.0.2.74	RUNNING	2026-12-05T21:12:29.199000+00:00
+d7e005b2a8c1486695aa38db8f3e5b4c	10.0.3.136	RUNNING	2026-12-05T21:12:45.638000+00:00
+--- 2dd15ce4be2f4f09a38f24f70a110929
+STUDY started 21:12:04.570 own address 10.0.2.74
+DNS 21:12:04.594 ignite.ignite-spike.local -> (no answer)
+DNS 21:12:19.918 ignite.ignite-spike.local -> 10.0.2.74 
+[21:12:28] Failed to connect to any address from IP finder (make sure IP finder addresses are correct and firewalls are disabled on all host machines): [ignite.ignite-spike.local/10.0.2.74:47501, ignite.ignite-spike.local/10.0.2.7
+DNS 21:12:59.145 ignite.ignite-spike.local -> 10.0.2.74 10.0.3.136 
+--- d7e005b2a8c1486695aa38db8f3e5b4c
+STUDY started 21:12:34.457 own address 10.0.3.136
+DNS 21:12:34.490 ignite.ignite-spike.local -> 10.0.2.74 
+DNS 21:12:54.770 ignite.ignite-spike.local -> 10.0.2.74 10.0.3.136 
