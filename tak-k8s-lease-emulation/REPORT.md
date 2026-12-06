@@ -1,6 +1,6 @@
 # Can TAK Server's cluster work run on ECS against an emulated Kubernetes API?
 
-**Status: done. C1 to C5 pass; C6 does not pass as written, for reasons that are not the emulator (see "Dev with two real TAK tasks"). The question and criteria were written before any result existed and were not changed afterwards.**
+**Status: done, with a second Dev run after the config blocker was fixed. C1 to C5 pass; C6 still does not pass as written (no `CONNECTED` shown, graceful take-over 163 s), for reasons that are not the emulator. The question and criteria were written before any result existed and were not changed afterwards.**
 
 ## Question
 TAK Server 5.9 decides which cluster node runs "leased" work (outgoing federation connections, multicast inputs, static subscriptions, departed-node cleanup) through the Kubernetes Lease API, and finds its Ignite servers through the Kubernetes Endpoints API when `clusterKubernetes` is true. ECS has neither. Can a small service that answers just the requests TAK sends make that work run correctly on ECS, with TAK Server unchanged?
@@ -58,15 +58,25 @@ The emulator ran as a one-task ECS service (tak-infra branch `spike/k8s-api-emul
 - A `DELETE` returned 200 on both nodes and left a different entry on each; a repeat cleaned it up.
 This is a prerequisite to fix for the federation (and for any admin change in the CoreConfig) in a cluster, independent of leases. It is the "CoreConfig in a cluster" item already open in `docs/roadmap/CLUSTERING.md` of tak-infra, and now has a concrete failure.
 
+## Dev again, with one config JVM (tak-infra PR #258) and the emulator
+The first run's blocker (admin config saved per task, issue #256) was fixed by running the config JVM in one control task and only messaging and api in the scalable node tasks (`docs/CLUSTER_ROLES.md` in tak-infra). Entries added through either node were then listed on both, and survived the replacement of the control task and of a node task. The run below used the emulator on top of that (tak-infra branch `spike/k8s-api-emulator-on-control`): 2 node tasks, 1 control task, 1 emulator task.
+
+| Check | Result |
+|---|---|
+| C6a: ownership | **Pass.** One `POST /Marti/api/outgoingconnections` was claimed by one node 4 s later (`claimed messaging/federation-outgoing/fedtest`); only that node had TCP connections to port 9001 (4, later 7), the other 0. The other node's lease list agreed. |
+| C3 on the real federation (hard failure) | **Pass: 22.6 s.** `kill -9` of the holder's messaging JVM at 07:47:43.073; the other node logged `claimed ... last held by <holder>` at 07:48:05.719 and `making outgoing federation connection fedtest` 0.002 s later. Same as the local runs (22.8 s) and the earlier Dev run on `federation-departed` (21 s). |
+| C6c: take-over after a graceful `ecs stop-task` of the holder | **163 s (limit 90 s), fail as measured.** Stop at 07:40:44; the other node started the federation at 07:43:27. The stopped task's JVMs kept running and retrying the federation until at least 07:42:55 and the task reached `STOPPED` at 07:43:38 (173 s after the stop request), although no `stopTimeout` is set and the target groups have a deregistration delay of 0. So the lease took about 20 s after the old messaging JVM stopped renewing; the rest is how long a TAK task takes to stop. Also seen in the first run (126 s). Not caused by the emulator; not investigated. |
+| C6b: `CONNECTED` | **Still not shown.** The peer was the cluster itself (refused as a duplicate federate, status `RETRY_SCHEDULED`). Needs a second TAK Server as the peer. |
+
 ## What this does not show
-- An outgoing federation that is `CONNECTED` on one node of the cluster, and its take-over, with a peer other than the cluster itself and with the config entry present on both nodes.
-- Multicast inputs, static subscriptions, and the departed-node cleanup with real traffic. The cleanup work was claimed and started; nothing needed cleaning.
+- An outgoing federation that is `CONNECTED` on one node, with a peer other than the cluster itself.
+- Why a TAK task needs about 3 minutes to stop, and whether releasing the leases on SIGTERM would be safe.
+- Multicast inputs, static subscriptions, and the departed-node cleanup with real traffic (the cleanup work was claimed and started; nothing needed cleaning).
 - The emulator's TLS and CA in production. The spike used a throwaway 90-day certificate baked into the image and the CA certificate in an environment variable. A real design needs a generated CA, the key in Secrets Manager, and rotation.
 - C7. One task is correct (C4 shows lost state is harmless) and ECS restarted nothing during the tests; its availability is a task restart. A shared store would allow two tasks and was not tested.
 
 ## Verdict
-By the rule fixed beforehand, **not a go yet**: C1 to C5 pass, C6 passes for ownership and the real hard-failure take-over (21 s), but does not pass for `CONNECTED` (not shown) or for the 90 s limit (126 s, caused by the 3 minutes a TAK task needs to stop). Recommendation, from what was measured:
-1. **The emulation works.** TAK 5.9 accepts it unchanged on ECS, for both the lease store and the Ignite finder, and it removes the "no lease store" limit. A hard failure of a holder moves its work in about 21 s. It is worth building properly (generated CA and key in Secrets Manager, no baked certificate, one task with a restart policy, tests).
-2. **Fix the CoreConfig persistence in a cluster first.** Without it the federation entries are not consistent between nodes, so the leases have nothing reliable to lease. This is the next piece of work, not the emulator.
-3. **Shorten the stop of a TAK task** (or accept that a graceful stop moves leased work after the task has exited, about 3 minutes). A graceful shutdown that releases the leases at once would remove most of it; not looked at.
-4. After 1 and 2: repeat C6 with a real peer (a second TAK server) and both nodes listing the entry; that run decides go or no-go.
+By the rule fixed beforehand, **still not a go**, but the open points are now narrow and none of them is the emulator:
+1. **The emulation works.** TAK 5.9 accepts it unchanged on ECS for the lease store and the Ignite finder. Ownership is exclusive, and a hard failure of the holder moves a real outgoing federation in 22.6 s. It is worth building properly (generated CA and key in Secrets Manager, no baked certificate, one task with a restart policy, tests).
+2. **The config blocker is solved** by one config JVM (tak-infra#256, PR #258). The emulator needs that layout.
+3. **Open:** a `CONNECTED` federation to a real peer (needs a second TAK Server), and the 163 s of a graceful stop (investigate the stop of a TAK task; independent of the emulator).
