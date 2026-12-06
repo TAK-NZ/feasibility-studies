@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/GitHub/TAK-NZ/feasibility-studies-k8s-lease/tak-k8s-lease-emulation/emulator/emulator.py", line 190, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ubuntu/GitHub/TAK-NZ/feasibility-studies-k8s-lease/tak-k8s-lease-emulation/emulator/emulator.py", line 180, in main
+    srv = ThreadingHTTPServer(("0.0.0.0", port), Handler)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socketserver.py", line 457, in __init__
+    self.server_bind()
+  File "/usr/lib/python3.12/http/server.py", line 136, in server_bind
+    socketserver.TCPServer.server_bind(self)
+  File "/usr/lib/python3.12/socketserver.py", line 473, in server_bind
+    self.socket.bind(self.server_address)
+OSError: [Errno 98] Address already in use
+05:10:54.609 GET /apis/coordination.k8s.io/v1/namespaces/tak-test/leases -> 200
+05:10:54.681 GET /apis/coordination.k8s.io/v1/namespaces/tak-test/leases -> 200
+05:10:54.725 GET aces/tak-test/leases/tak-work-fb470d68f8b6bd58c55482f0e03e7c526777fcc6 -> 404
+05:10:54.771 POST /apis/coordination.k8s.io/v1/namespaces/tak-test/leases -> 201
+05:10:54.827 POST /apis/coordination.k8s.io/v1/namespaces/tak-test/leases -> 409
+05:10:54.871 GET aces/tak-test/leases/tak-work-fb470d68f8b6bd58c55482f0e03e7c526777fcc6 -> 200
+05:10:54.915 GET /apis/coordination.k8s.io/v1/namespaces/tak-test/leases -> 200
+05:10:54.958 GET /apis/coordination.k8s.io/v1/namespaces/tak-test/leases -> 200
+05:10:55.002 PUT aces/tak-test/leases/tak-work-fb470d68f8b6bd58c55482f0e03e7c526777fcc6 -> 200
+05:10:55.046 PUT aces/tak-test/leases/tak-work-fb470d68f8b6bd58c55482f0e03e7c526777fcc6 -> 409
+05:10:55.089 DELETE aces/tak-test/leases/tak-work-fb470d68f8b6bd58c55482f0e03e7c526777fcc6 -> 409
+05:10:55.132 DELETE aces/tak-test/leases/tak-work-fb470d68f8b6bd58c55482f0e03e7c526777fcc6 -> 200
+05:10:55.175 GET aces/tak-test/leases/tak-work-fb470d68f8b6bd58c55482f0e03e7c526777fcc6 -> 404

@@ -1,0 +1,8 @@
+POD READY podA 1796534009947 timing=LeaseTiming[leaseSeconds=15]
+WORK START federation/outgoing/test0 podA 1796534041478
+POD READY podB 1796534010089 timing=LeaseTiming[leaseSeconds=15]
+WORK START federation/outgoing/test0 podB 1796534232033
+WORK STOP federation/outgoing/test0 podB 1796534430092
+POD DONE podB 1796534430095
+POD READY podC 1796534215280 timing=LeaseTiming[leaseSeconds=15]
+POD DONE podC 1796534430285
