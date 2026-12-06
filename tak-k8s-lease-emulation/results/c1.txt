@@ -1,0 +1,12 @@
+PASS list is empty at the start  []
+PASS get of a missing lease is empty  
+PASS create returns the record  Optional[Record[key=federation/outgoing/leasetest, holder=pod-a, leaseSeconds=15, transitions=0, version=1, attributes={note=x}]]
+PASS second create of the same key is a conflict (empty)  
+PASS get returns the lease with holder, seconds and attributes  Optional[Record[key=federation/outgoing/leasetest, holder=pod-a, leaseSeconds=15, transitions=0, version=1, attributes={note=x}]]
+PASS list returns it  [Record[key=federation/outgoing/leasetest, holder=pod-a, leaseSeconds=15, transitions=0, version=1, attributes={note=x}]]
+PASS replace with the current version works and moves the version  Optional[Record[key=federation/outgoing/leasetest, holder=pod-a, leaseSeconds=15, transitions=0, version=2, attributes={note=y}]]
+PASS replace with the stale version is a conflict (empty)  
+PASS delete with the stale version is refused  
+PASS delete with the current version works  
+PASS get after delete is empty  
+C1 PASS

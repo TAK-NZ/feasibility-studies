@@ -1,0 +1,4 @@
+federation/outgoing/test0: max concurrent holders = 1, time with more than one holder = 0 ms
+   podA: start 1796534041478  stop 1796534209230  (167.8 s)
+   podB: start 1796534232033  stop 1796534430092  (198.1 s), gap since previous holder stopped 22803 ms
+kill: podA at 1796534209230

@@ -9,6 +9,7 @@ Each study gets its own folder. It states the question and the pass/fail criteri
 | Folder | Question | Verdict | Date |
 |---|---|---|---|
 | [drift-hindcast](drift-hindcast) | Is an OpenDrift ocean drift and search-area service for New Zealand SAR worth building on free data only (Copernicus Marine currents, GFS and ECMWF winds)? | **No-go as specified.** The model beat the hand-calculation baseline by 23.6% at 24 h (target: 30%). The 95% contour held 92% of observed endpoints, but only after a tuned layer outside OpenDrift. See the report. | 2026-11 |
+| [tak-k8s-lease-emulation](tak-k8s-lease-emulation) | Can TAK Server 5.9's cluster work (federation, multicast inputs, static subscriptions, departed-node cleanup) and Ignite discovery run on ECS against a small emulation of the Kubernetes Lease and Endpoints APIs? | **In progress.** With TAK's own lease store, work coordinator and Ignite finder against the emulator: all lease calls work, one holder at a time, take-over 22.8 s after `kill -9`, recovery 2.9 s after a 60 s emulator outage with lost state. Two real TAK tasks on Dev are not tested yet. | 2026-12 |
 
 ## Adding a study
 

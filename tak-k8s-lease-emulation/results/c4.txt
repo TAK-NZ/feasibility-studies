@@ -1,0 +1,4 @@
+federation/outgoing/test0: max concurrent holders = 1, time with more than one holder = 0 ms
+   podB: start 1796534500036  stop 1796534600497  (100.5 s)
+   podB: start 1796534650611  stop 1796534798606  (148.0 s), gap since previous holder stopped 50114 ms
+emulator stopped 1796534587675, started 1796534647679
