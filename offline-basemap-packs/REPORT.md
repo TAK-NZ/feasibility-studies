@@ -43,7 +43,25 @@ Not tested: the LINZ raster, other basemaps, terrain, satellite-link performance
 **Re-runs.** If a test fails, the failure and its conditions are recorded as they are, and the criteria are not edited. A re-run under a changed condition (for example a 500 MB pack instead of 1.5 GB) is added as a new row marked "condition re-run".
 
 ## 4. Results
-Device tests T1 to T7: not run yet.
+Device tests T1 to T7: started. Only the Chatham smoke test has run so far.
+
+### Smoke test on Chatham Islands (5.6 MB), Pixel 9 Pro, Android 17, WebView 159.0.8154.107, 2026-12-21
+Raw log: `results/smoke-chatham-pixel9pro.log`. Test app build 14.18.0-packtest3.
+
+| Step | Result |
+|---|---|
+| Native download over Wi-Fi with the Wi-Fi only rule | Completed in 1 second, file size equals the expected 5,640,823 bytes. The downloader reported `downloadCompleted` twice for the one download |
+| Registration | Bounds -177.5,-44.8,-175.4,-43.2 and zoom 0 to 15 read from the file |
+| sha256 | Matches the checksum on the object. On a file this small the check reads the whole file in one request, so it is weak. From build 3 it reads in 2 MiB pieces through the Filesystem plugin |
+| Read test through the WebView file URL (the path the app uses for offline overlays today) | **Fails**: `TypeError: Failed to fetch` on the first tile |
+| Read test through `Filesystem.readFile` with an offset and a length | **Passes**: 100 of 100 tiles byte-identical to the source, first read 32 ms, median 9.5 ms, 95th percentile 16.9 ms |
+
+Why the WebView path fails, from the range probe in the same log. A request for bytes 100 to 199 answers HTTP 206 with the header `Content-Range: bytes 100-199/5640823`, but the body is 5,640,723 bytes: the file from byte 100 to the end. A request for bytes 0 to 99 returns the whole file. Only a range that ends at the end of the file is correct. The Capacitor Android file server (`WebViewLocalServer.java` in @capacitor/android 9.2.0) starts the body at the requested offset but never stops it at the requested end. The pmtiles library then receives a directory with extra bytes after it, which breaks decompression, and the browser reports that as `Failed to fetch`. `Filesystem.readFile` returns exactly the bytes asked for in every probed range.
+
+Consequences for the criteria, recorded without changing them:
+- T1 through the WebView file URL is a **fail**. It would also fail on the large packs, because the failure does not depend on the file size.
+- T1 through the Filesystem plugin is run as a **condition re-run** on the large packs, as section 3 allows.
+- The offline overlay feature that exists in the app today reads native downloads through the same WebView path, so it is probably affected on this phone. That was not tested here.
 
 ### T8 terms (desk check, 2026-12-21): pass, with two open points
 - LINZ states that the LINZ Basemaps data is licensed for reuse under Creative Commons Attribution 4.0 International, and that the Topographic Basemap contains LINZ Topographic and Property data from the LINZ Data Service ([attribution requirements](https://www.linz.govt.nz/data/linz-data/linz-basemaps/data-attribution)). CC BY 4.0 allows copying and redistributing with attribution. LINZ's [licensing page](https://www.linz.govt.nz/products-services/data/licensing-and-using-data) says its data can be used, remixed and distributed, even commercially, if LINZ is credited. The exceptions it names are aerial imagery and property or ownership layers that contain personal information. Aerial imagery is not part of this study.
