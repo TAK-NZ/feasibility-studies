@@ -80,6 +80,16 @@ T3 on the North Island, one download with both interruptions, from the downloade
 - Android's download manager survived the app being force-quit. That shows the download does not depend on the app process, which is the core of T2. The locked-screen condition and the progress notification of T2 are not confirmed yet.
 - After the restart the page showed the file as on disk but not as installed, because the completion event arrived while the app was closed. The page only registers a pack on that event or when Check file is tapped. The real app handles this at start-up (`reconcileOfflineTiles`).
 
+### T2 and T1 on the large packs, Pixel 9 Pro, 2026-12-21
+Excerpt of the raw log: `results/south-island-pixel9pro-excerpt.log`.
+
+| Test | Observation |
+|---|---|
+| T2 background download | North Island, 1.40 GB, over Wi-Fi with the screen locked: the progress notification appeared (reported by the tester), the file ended with exactly the expected size, and its sha256 matches the checksum on the object (streamed hash, 27 to 29 s, about 50 MB/s). Three further runs of the same download also ended correct (94 to 100 s, about 15 MB/s). **Pass on Android** |
+| T1 read, South Island (1.53 GB) through `Filesystem.readFile` | 100 of 100 tiles byte-identical to the source, first read 308 ms, median 16.9 ms, 95th percentile 50.7 ms. The sha256 of the South Island file also matches (streamed, 34.7 s, 44 MB/s). The 10-minute pan and zoom part is not done |
+| North Island read tests | 100 of 100 byte-identical each time. Median 21 to 37 ms, 95th percentile 56 to 137 ms. In one run, with the South Island download and the North Island hash running at the same time, the first tile took 22 s. That is a delay from three heavy file jobs at once on the same phone, not a normal read |
+| T3 repeat | The log pasted for the repeat download shows an uninterrupted transfer (no pause, no offline event). The only interruption in any log is the one at 41% described above, which paused the download for 18 s. The 60 s interruption was not captured in a log, so T3 stays as recorded above |
+
 
 ### T8 terms (desk check, 2026-12-21): pass, with two open points
 - LINZ states that the LINZ Basemaps data is licensed for reuse under Creative Commons Attribution 4.0 International, and that the Topographic Basemap contains LINZ Topographic and Property data from the LINZ Data Service ([attribution requirements](https://www.linz.govt.nz/data/linz-data/linz-basemaps/data-attribution)). CC BY 4.0 allows copying and redistributing with attribution. LINZ's [licensing page](https://www.linz.govt.nz/products-services/data/licensing-and-using-data) says its data can be used, remixed and distributed, even commercially, if LINZ is credited. The exceptions it names are aerial imagery and property or ownership layers that contain personal information. Aerial imagery is not part of this study.
