@@ -43,7 +43,14 @@ Not tested: the LINZ raster, other basemaps, terrain, satellite-link performance
 **Re-runs.** If a test fails, the failure and its conditions are recorded as they are, and the criteria are not edited. A re-run under a changed condition (for example a 500 MB pack instead of 1.5 GB) is added as a new row marked "condition re-run".
 
 ## 4. Results
-Not run yet.
+Device tests T1 to T7: not run yet.
+
+### T8 terms (desk check, 2026-12-21): pass, with two open points
+- LINZ states that the LINZ Basemaps data is licensed for reuse under Creative Commons Attribution 4.0 International, and that the Topographic Basemap contains LINZ Topographic and Property data from the LINZ Data Service ([attribution requirements](https://www.linz.govt.nz/data/linz-data/linz-basemaps/data-attribution)). CC BY 4.0 allows copying and redistributing with attribution. LINZ's [licensing page](https://www.linz.govt.nz/products-services/data/licensing-and-using-data) says its data can be used, remixed and distributed, even commercially, if LINZ is credited. The exceptions it names are aerial imagery and property or ownership layers that contain personal information. Aerial imagery is not part of this study.
+- LINZ publishes the vector tiles as one downloadable MBTiles file itself, updated weekly, for people who want to use them offline ([linz/basemaps issue 3376](https://github.com/linz/basemaps/issues/3376)). The packs are cut from that file.
+- Attribution to write down: the product must always show attribution that links to the LINZ copyright statement and carries the basemap's own attribution text. The text the CloudTAK basemap for this data already carries is "© LINZ CC BY 4.0", linking to `https://www.linz.govt.nz/linz-copyright`, plus a link to the LINZ Basemaps data attribution page. Packs belong to that basemap, so the same text stays on the map. The standard form for an adapted work on the LINZ [copyright page](https://www.linz.govt.nz/linz-copyright) is "This work is based on/includes Toitū Te Whenua Land Information New Zealand data which are licensed by Toitū Te Whenua Land Information New Zealand for re-use under the Creative Commons Attribution 4.0 International licence."
+- Open point 1: the terms shown when an API key is created could not be read, because that page only works in a browser. They may add conditions on the key and the export.
+- Open point 2: whether the "Property" part of the topographic data touches the personal-information exception was not checked. The parcel and building layers that carry no owner names are not covered by that exception on LINZ's page, but I did not trace which layers are in the vector tiles.
 
 ## 5. Limitations
 - A phone or two cannot show the spread across the many devices the apps will meet. The report names what was and was not covered.
