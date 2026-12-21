@@ -1,7 +1,7 @@
 # Offline basemap packs on iOS and Android: can the apps download and read them?
 Study folder: `offline-basemap-packs` in the feasibility-studies repository. Related design: TAK-NZ/CloudTAK#318.
 
-**Status: criteria agreed on 2026-12-21, no test run yet.** Section 3 is frozen at the commit recorded in section 7. Sections 4 to 6 stay empty until the tests have run.
+**Status: criteria agreed on 2026-12-21. Android tests done on one phone, iOS not tested.** Section 3 is frozen at the commit recorded in section 7.
 
 ## 1. Question
 CloudTAK's mobile apps (iOS and Android) are to offer regional offline basemaps. A pack is a single PMTiles file cut out of the LINZ vector archive, 5 MB to 1.5 GB in size. The app downloads it once and then reads tiles from the device first and the network second.
@@ -98,20 +98,53 @@ Excerpt of the raw log: `results/south-island-pixel9pro-excerpt.log`.
 - Open point 1: the terms shown when an API key is created could not be read, because that page only works in a browser. They may add conditions on the key and the export.
 - Open point 2: whether the "Property" part of the topographic data touches the personal-information exception was not checked. The parcel and building layers that carry no owner names are not covered by that exception on LINZ's page, but I did not trace which layers are in the vector tiles.
 
+### T4, T5, T1 pan, T6 and T7: reported by the tester
+After build 6 the tester reported that pack mode works, including in airplane mode, and then confirmed that T4, T5, the 10-minute pan of T1, T6 and T7 all pass. **No log, counters or measurements were attached for these five**, so the report records them as the tester's observation, not as measured results. They were not checked against the numbers in section 3 here (for example the 5 s first map and the 95% freed on delete), and the tester did not report whether icons showed offline, so the premise in T4 (that icons disappear offline today) is not answered.
+
+### Summary against the criteria (Android, Pixel 9 Pro, one phone)
+| # | Test | Result | Basis |
+|---|---|---|---|
+| T1 | Read a large file | Fails through the WebView file URL. Passes through `Filesystem.readFile` (condition re-run): 100 of 100 byte-identical on the South Island, median 16.9 ms, 95th percentile 50.7 ms. The 10-minute pan passed | Measured, and tester-reported for the pan |
+| T2 | Background download | Pass | Measured and observed |
+| T3 | Interrupted download | Resumed from the stored offset after an 18 s network loss. The force-quit run finished with a correct file. The planned 60 s interruption was not captured. Pass on what was observed, with that deviation | Measured, one download |
+| T4 | Complete map offline | Pass, icon premise not answered | Tester-reported |
+| T5 | Overlapping packs | Pass | Tester-reported |
+| T6 | Storage | Pass. The iOS backup flag is not applicable on Android | Tester-reported |
+| T7 | Wi-Fi only | Pass | Tester-reported |
+| T8 | Terms | Pass, with two open points | Desk check |
+
 ## 5. Limitations
-- A phone or two cannot show the spread across the many devices the apps will meet. The report names what was and was not covered.
+- One phone (a Pixel 9 Pro on Android 17 with WebView 159) was tested. The spread across other devices, Android versions and WebView versions is not covered. The Range behaviour of the WebView file server in particular may differ elsewhere.
+- No iPhone was available, so nothing was tested on iOS, including whether its WebView can read a 1.5 GB file.
+- The largest read tests use 100 reference tiles per pack, not a full map session. Results for T4 to T7 are the tester's report, without attached logs.
 - Reading and download speeds depend on the phone's storage and network, which the tests record but do not control.
 - The tests use LINZ vector packs only.
 
 ## 6. Recommendation
-Not written yet.
+**Android: go with one condition. iOS: unverified.** The verdict rule in section 3 cannot give an overall "Go" because iOS was not tested.
+
+What the study supports:
+- Packs of 5 MB to 1.53 GB download in the background with the downloader the app already uses, resume after a network loss, survive the app being closed, and end byte-exact. The largest pack took about 100 s over Wi-Fi.
+- A pack can be read tile by tile on the phone at a median of 17 to 37 ms, and a map drawn from packs works offline, across overlapping packs, with the per-tile lookup prototype.
+- The data licence allows redistributing the packs with attribution.
+
+The condition: **do not read packs through the WebView file URL.** The Capacitor Android file server returns the wrong number of bytes for a Range request, so every PMTiles read through it fails. Read packs through `Filesystem.readFile` with an offset and a length, or another native reader. Hash a file by streaming one plain GET, not through the plugin bridge.
+
+Work items the study turned up:
+- A native-reader PMTiles source in the app, used by the pack lookup and, if it is confirmed there, by the existing offline overlay feature.
+- A start-up check that registers a download that finished while the app was closed (the real app already does this in `reconcileOfflineTiles`).
+- The 60 s interruption of T3 and the five tester-reported tests should be repeated with logs if the evidence is to be quoted outside this study.
+- iOS needs its own run before the feature is offered there: the read of a 1.5 GB file through the WebView or a native reader, the background download, and the backup flag.
+- The two open points of T8: the API key terms and the personal-information exception.
+
+What this study does not decide: the packs screen design, the admin form, and whether the existing offline overlay feature needs a fix upstream.
 
 ## 7. Record
 | Item | Value |
 |---|---|
 | Criteria agreed on | 2026-12-21 |
 | Commit that froze section 3 | `7668f2f` |
-| Test dates | |
+| Test dates | 2026-12-21 |
 
 ### Deviations from the plan
 These are recorded as they happen and do not change section 3.
