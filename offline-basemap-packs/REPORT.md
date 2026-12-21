@@ -63,6 +63,24 @@ Consequences for the criteria, recorded without changing them:
 - T1 through the Filesystem plugin is run as a **condition re-run** on the large packs, as section 3 allows.
 - The offline overlay feature that exists in the app today reads native downloads through the same WebView path, so it is probably affected on this phone. That was not tested here.
 
+### Wellington and North Island, Pixel 9 Pro, 2026-12-21
+Raw logs: `results/wellington-north-island-pixel9pro.log` (build 3) and `results/t3-north-island-pixel9pro.log` (build 5).
+
+| Test | Observation |
+|---|---|
+| Download over Wi-Fi, Wi-Fi only rule on | Wellington 141 MB in 9 s. North Island 1.40 GB in 95 s, about 15 MB/s. Both files had exactly the expected size |
+| T1 read through `Filesystem.readFile` (condition re-run) | Wellington: 100 of 100 byte-identical, median 13.7 ms, 95th percentile 70.2 ms. North Island: 100 of 100 byte-identical, first read 72 ms, median 25.3 ms, 95th percentile 86.4 ms, with a hash running in the background at the same time. Both inside the 100 ms and 500 ms limits. The 10-minute pan and zoom part of T1 is not done yet, and the South Island pack, which the criterion names, is not downloaded yet |
+| sha256 | Wellington matched, but reading it through the plugin bridge took 65 s (about 2 MB/s). North Island matched when streamed with one plain GET through the WebView: 1.40 GB in 28.9 s, 49 MB/s. The streaming method is used from build 5 |
+| T3 interruption | Described below |
+
+T3 on the North Island, one download with both interruptions, from the downloader's own status lines:
+- The download ran at about 17 MB/s. At 04:10:14 the page reported the browser offline for 2.9 s (Wi-Fi switched off and on). The downloader went to the paused state at 574,258,191 bytes (41%) and was running again at 04:10:33, 18 s later, at 574,266,383 bytes. It continued from the stored offset and did not restart. The bytes still to send were 59.0% of the file, inside the 60% limit.
+- The app was then force-quit at about 45% (632,608,880 bytes at the last status line). The page does not poll after a restart, so there are no status lines for the rest of the transfer. The file was complete, with the expected size and a matching sha256, when it was hashed at 04:11:58, 72 s after the restart. At 17 MB/s the remaining 55% takes about 45 s, and a restart from zero would have taken about 82 s and ended after 04:12:08, so the data are consistent with the download continuing in the background, but this was not observed directly.
+- Departures from the plan: the Wi-Fi interruption was about 3 s (the criterion says 60 s) and both interruptions were done in one download. T3 is not closed. It is repeated with a 60 s interruption, and the status is polled after a restart.
+- Android's download manager survived the app being force-quit. That shows the download does not depend on the app process, which is the core of T2. The locked-screen condition and the progress notification of T2 are not confirmed yet.
+- After the restart the page showed the file as on disk but not as installed, because the completion event arrived while the app was closed. The page only registers a pack on that event or when Check file is tapped. The real app handles this at start-up (`reconcileOfflineTiles`).
+
+
 ### T8 terms (desk check, 2026-12-21): pass, with two open points
 - LINZ states that the LINZ Basemaps data is licensed for reuse under Creative Commons Attribution 4.0 International, and that the Topographic Basemap contains LINZ Topographic and Property data from the LINZ Data Service ([attribution requirements](https://www.linz.govt.nz/data/linz-data/linz-basemaps/data-attribution)). CC BY 4.0 allows copying and redistributing with attribution. LINZ's [licensing page](https://www.linz.govt.nz/products-services/data/licensing-and-using-data) says its data can be used, remixed and distributed, even commercially, if LINZ is credited. The exceptions it names are aerial imagery and property or ownership layers that contain personal information. Aerial imagery is not part of this study.
 - LINZ publishes the vector tiles as one downloadable MBTiles file itself, updated weekly, for people who want to use them offline ([linz/basemaps issue 3376](https://github.com/linz/basemaps/issues/3376)). The packs are cut from that file.
