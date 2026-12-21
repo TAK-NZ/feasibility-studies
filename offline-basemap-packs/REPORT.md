@@ -59,3 +59,9 @@ Not written yet.
 | Criteria agreed on | 2026-12-21 |
 | Commit that froze section 3 | `7668f2f` |
 | Test dates | |
+
+### Deviations from the plan
+These are recorded as they happen and do not change section 3.
+- **Android only (2026-12-21).** No iPhone is available, so no test runs on iOS. The verdict rule is applied per platform: the report gives an Android verdict and marks iOS as unverified, and it cannot reach an overall "Go". Whether the iOS WebView can read a pack of 1.5 GB is not known.
+- **T6 free space is read by hand.** The Capacitor Device plugin in the app no longer reports free disk space, so the free space before and after a delete is read from Android Settings, Storage. A 1.4 GB pack frees at least 95% when the figure rises by 1.33 GB or more.
+- **T7 evidence is the file size on disk.** The test page logs the size of the downloading file every 2 seconds, so "no bytes in 5 minutes" is shown by a flat line while the phone is on mobile data.
