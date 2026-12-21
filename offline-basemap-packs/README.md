@@ -1,7 +1,7 @@
 # offline-basemap-packs
 Feasibility study for TAK-NZ/CloudTAK#318: can the CloudTAK iOS and Android apps download regional LINZ vector basemap packs (single PMTiles files of 5 MB to 1.5 GB) and read them from the device to draw a complete map with no connection?
 
-`REPORT.md` holds the question, the pass/fail criteria, the results and the recommendation. **Current state: the criteria are drafted for review and no test has run.** Scripts and the test build are added when the tests are run.
+`REPORT.md` holds the question, the pass/fail criteria, the results and the recommendation. **Current state: the criteria are agreed and no test has run.** Scripts and the test build are added when the tests are run.
 
 ## What you need
 - One iPhone and one Android phone, with a way to install a test build on each (a debug APK, a TestFlight build).
@@ -25,7 +25,7 @@ sha256sum data/linz-vector-north-island.pmtiles
 A device downloads a pack from a time-limited presigned URL (`aws s3 presign ... --expires-in 86400`). Keep these URLs out of the repository.
 
 ## Run order
-1. Agree the criteria in `REPORT.md` section 3, then record the freezing commit in section 7.
+1. Criteria: agreed and frozen, see `REPORT.md` sections 3 and 7.
 2. T8 (terms) is a desk check and needs no device.
 3. Build the test page in a CloudTAK branch, install it on both phones, and record device, OS and WebView versions.
 4. Run T1 to T7 on each phone in the order of the table, noting results in `results/` as small CSV or Markdown files that the report quotes.

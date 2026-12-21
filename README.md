@@ -9,7 +9,7 @@ Each study gets its own folder. It states the question and the pass/fail criteri
 | Folder | Question | Verdict | Date |
 |---|---|---|---|
 | [drift-hindcast](drift-hindcast) | Is an OpenDrift ocean drift and search-area service for New Zealand SAR worth building on free data only (Copernicus Marine currents, GFS and ECMWF winds)? | **No-go as specified.** The model beat the hand-calculation baseline by 23.6% at 24 h (target: 30%). The 95% contour held 92% of observed endpoints, but only after a tuned layer outside OpenDrift. See the report. | 2026-11 |
-| [offline-basemap-packs](offline-basemap-packs) | Can the CloudTAK iOS and Android apps download regional LINZ vector basemap packs (PMTiles files of up to 1.5 GB) and draw a complete map from them with no connection? | **In progress.** Criteria drafted for review, no test run yet. | 2026-12 |
+| [offline-basemap-packs](offline-basemap-packs) | Can the CloudTAK iOS and Android apps download regional LINZ vector basemap packs (PMTiles files of up to 1.5 GB) and draw a complete map from them with no connection? | **In progress.** Criteria agreed, no test run yet. | 2026-12 |
 
 ## Adding a study
 

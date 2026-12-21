@@ -1,7 +1,7 @@
 # Offline basemap packs on iOS and Android: can the apps download and read them?
 Study folder: `offline-basemap-packs` in the feasibility-studies repository. Related design: TAK-NZ/CloudTAK#318.
 
-**Status: criteria drafted, not yet agreed, no test run.** Section 3 is frozen when it is agreed, and the commit that froze it is recorded in section 7. Sections 4 to 6 stay empty until the tests have run.
+**Status: criteria agreed on 2026-12-21, no test run yet.** Section 3 is frozen at the commit recorded in section 7. Sections 4 to 6 stay empty until the tests have run.
 
 ## 1. Question
 CloudTAK's mobile apps (iOS and Android) are to offer regional offline basemaps. A pack is a single PMTiles file cut out of the LINZ vector archive, 5 MB to 1.5 GB in size. The app downloads it once and then reads tiles from the device first and the network second.
@@ -22,8 +22,8 @@ Devices: at least one iPhone and one Android phone, on a current release of each
 
 Test build: a throwaway page in a CloudTAK branch that starts a download of a given pack URL through the existing native downloader and reads tiles through the existing PMTiles protocol. It is not production code and is not merged.
 
-## 3. Pass/fail criteria (draft, to be agreed before any test runs)
-Each test has a class. **Blocker**: a fail on a platform means the pack format cannot be used on that platform as designed. **Condition**: a fail means the design still works but the listed work item becomes required. Numbers marked (proposed) are my starting values for the review.
+## 3. Pass/fail criteria (agreed before any test runs)
+Each test has a class. **Blocker**: a fail on a platform means the pack format cannot be used on that platform as designed. **Condition**: a fail means the design still works but the listed work item becomes required. Numbers marked (proposed) were starting values and were accepted as written.
 
 | # | Test | Pass when | Class |
 |---|---|---|---|
@@ -56,6 +56,6 @@ Not written yet.
 ## 7. Record
 | Item | Value |
 |---|---|
-| Criteria agreed on | |
-| Commit that froze section 3 | |
+| Criteria agreed on | 2026-12-21 |
+| Commit that froze section 3 | `7668f2f` |
 | Test dates | |
