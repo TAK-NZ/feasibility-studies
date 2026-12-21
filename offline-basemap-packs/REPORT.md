@@ -1,0 +1,61 @@
+# Offline basemap packs on iOS and Android: can the apps download and read them?
+Study folder: `offline-basemap-packs` in the feasibility-studies repository. Related design: TAK-NZ/CloudTAK#318.
+
+**Status: criteria drafted, not yet agreed, no test run.** Section 3 is frozen when it is agreed, and the commit that froze it is recorded in section 7. Sections 4 to 6 stay empty until the tests have run.
+
+## 1. Question
+CloudTAK's mobile apps (iOS and Android) are to offer regional offline basemaps. A pack is a single PMTiles file cut out of the LINZ vector archive, 5 MB to 1.5 GB in size. The app downloads it once and then reads tiles from the device first and the network second.
+
+Can the apps do that with the code they already have, on real phones? The study answers whether the design in #318 is worth building as written, needs conditions, or needs a different pack format. It does not build the feature.
+
+## 2. What is tested
+The packs, built by `scripts/linz-vector-packs/build-packs.sh` in TAK-NZ/utils-infra (zoom 0 to 15, from the December 2026 LINZ export):
+
+| Pack | Size | Why it is in the test |
+|---|---|---|
+| Chatham Islands | 5.6 MB | smoke test, fast to download |
+| Wellington | 141 MB | a typical region |
+| North Island | 1.40 GB | a large pack, used for download tests |
+| South Island | 1.53 GB | the largest file, used for read tests. North Island plus South Island is the overlapping pair |
+
+Devices: at least one iPhone and one Android phone, on a current release of each OS. The report records model, OS version, WebView version and free storage for each. Android's file limit is 2 GiB per file (2^31 - 1 bytes, a Capacitor file-server limit), so the 1.53 GB file is the largest case that is meant to work.
+
+Test build: a throwaway page in a CloudTAK branch that starts a download of a given pack URL through the existing native downloader and reads tiles through the existing PMTiles protocol. It is not production code and is not merged.
+
+## 3. Pass/fail criteria (draft, to be agreed before any test runs)
+Each test has a class. **Blocker**: a fail on a platform means the pack format cannot be used on that platform as designed. **Condition**: a fail means the design still works but the listed work item becomes required. Numbers marked (proposed) are my starting values for the review.
+
+| # | Test | Pass when | Class |
+|---|---|---|---|
+| T1 | Read a large file from app storage | On each platform, with the South Island pack stored in the app's storage and read through the path the app will use: 100 of 100 random tiles at zoom 8 to 15 inside the pack are byte-identical to the same tiles read from the source archive with the `pmtiles` command, and (proposed) the median read takes 100 ms or less and the 95th percentile 500 ms or less after the first directory read, and the app is not killed or restarted by the system during 10 minutes of panning and zooming inside the pack | Blocker |
+| T2 | Background download | The North Island pack (1.40 GB) downloads over Wi-Fi to completion with the app in the background and the screen locked, without any interaction. The final file size equals the expected size and its sha256 equals the `sha256` metadata on the object. On Android the system shows a progress notification | Blocker |
+| T3 | Interrupted download | The download is stopped at about half (a) by 60 seconds of airplane mode and (b) by force-quitting the app, then the app is opened again. Pass when the transfer continues from the stored offset, so the bytes sent after the interruption are at most 60% of the file size, and the file ends correct. Record for each platform and each interruption whether it continued, restarted or failed | Condition (work item: implement HTTP Range resume) |
+| T4 | Complete map offline | In airplane mode, after a cold start of the app, with only the Wellington pack installed: inside the pack, zoom 6 to 15 show the basemap, labels and icons with none missing. Outside the pack the map is blank and the app does not error in a loop. The first map is drawn within 5 seconds (proposed) of opening the map screen. The premise is checked first: with the current code and no sprite fix, record whether icons disappear offline | Blocker |
+| T5 | Overlapping packs | With North Island and South Island both installed, panning and zooming (zoom 12 to 15) across the Cook Strait overlap shows no blank tile inside either pack and no visible seam or doubled feature | Blocker |
+| T6 | Storage | Deleting a pack frees at least 95% of its size. For iOS, record whether the pack file is included in device or iCloud backups | Condition (work item: exclude from backup) |
+| T7 | Wi-Fi only | On mobile data only, with the Wi-Fi only rule set, no bytes of the pack are downloaded in 5 minutes. Then on Wi-Fi the download starts | Condition (work item: enforce the rule in the app) |
+| T8 | Terms | A reading of the LINZ Basemaps terms and the data licence shows that redistributing region packs to users is allowed, and the required attribution is written down | Blocker (desk check) |
+
+Not tested: the LINZ raster, other basemaps, terrain, satellite-link performance (that is TAK-NZ/CloudTAK#356), battery, and the packs screen design.
+
+**Verdict rule.** Go: every blocker passes on both platforms. Go with conditions: every blocker passes and at least one condition test fails, and the report lists the work items. No-go as designed: a blocker fails on a platform. In that case the report says what the study found out about a smaller file size, if a re-run with one was done (see below).
+
+**Re-runs.** If a test fails, the failure and its conditions are recorded as they are, and the criteria are not edited. A re-run under a changed condition (for example a 500 MB pack instead of 1.5 GB) is added as a new row marked "condition re-run".
+
+## 4. Results
+Not run yet.
+
+## 5. Limitations
+- A phone or two cannot show the spread across the many devices the apps will meet. The report names what was and was not covered.
+- Reading and download speeds depend on the phone's storage and network, which the tests record but do not control.
+- The tests use LINZ vector packs only.
+
+## 6. Recommendation
+Not written yet.
+
+## 7. Record
+| Item | Value |
+|---|---|
+| Criteria agreed on | |
+| Commit that froze section 3 | |
+| Test dates | |
