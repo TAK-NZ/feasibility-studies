@@ -1,0 +1,43 @@
+04:09:37.574 north-island: start download, wifiOnly=true, expected 1401908806 bytes
+04:09:37.631 packtest-north-island: progress 0%
+04:09:39.375 north-island: downloader status {"status":2,"bytesDownloaded":68868,"bytesTotal":1401908806}
+04:09:41.372 north-island: downloader status {"status":2,"bytesDownloaded":37756396,"bytesTotal":1401908806}
+04:09:43.376 north-island: downloader status {"status":2,"bytesDownloaded":71048796,"bytesTotal":1401908806}
+04:09:45.392 north-island: downloader status {"status":2,"bytesDownloaded":106274648,"bytesTotal":1401908806}
+04:09:47.387 north-island: downloader status {"status":2,"bytesDownloaded":136699400,"bytesTotal":1401908806}
+04:09:49.388 north-island: downloader status {"status":2,"bytesDownloaded":170106544,"bytesTotal":1401908806}
+04:09:51.389 north-island: downloader status {"status":2,"bytesDownloaded":204693028,"bytesTotal":1401908806}
+04:09:53.397 north-island: downloader status {"status":2,"bytesDownloaded":239001463,"bytesTotal":1401908806}
+04:09:55.372 north-island: downloader status {"status":2,"bytesDownloaded":271998668,"bytesTotal":1401908806}
+04:09:57.392 north-island: downloader status {"status":2,"bytesDownloaded":307076224,"bytesTotal":1401908806}
+04:09:59.373 north-island: downloader status {"status":2,"bytesDownloaded":337387464,"bytesTotal":1401908806}
+04:10:01.368 north-island: downloader status {"status":2,"bytesDownloaded":369467196,"bytesTotal":1401908806}
+04:10:03.370 north-island: downloader status {"status":2,"bytesDownloaded":400824961,"bytesTotal":1401908806}
+04:10:05.380 north-island: downloader status {"status":2,"bytesDownloaded":435199384,"bytesTotal":1401908806}
+04:10:07.377 north-island: downloader status {"status":2,"bytesDownloaded":465378103,"bytesTotal":1401908806}
+04:10:09.370 north-island: downloader status {"status":2,"bytesDownloaded":497573608,"bytesTotal":1401908806}
+04:10:11.382 north-island: downloader status {"status":2,"bytesDownloaded":531488516,"bytesTotal":1401908806}
+04:10:13.380 north-island: downloader status {"status":2,"bytesDownloaded":564714511,"bytesTotal":1401908806}
+04:10:14.097 browser: offline
+04:10:15.396 north-island: downloader status {"status":4,"bytesDownloaded":574258191,"bytesTotal":1401908806}
+04:10:16.983 browser: online
+04:10:33.370 north-island: downloader status {"status":2,"bytesDownloaded":574266383,"bytesTotal":1401908806}
+04:10:35.369 north-island: downloader status {"status":2,"bytesDownloaded":596656833,"bytesTotal":1401908806}
+04:10:37.367 north-island: downloader status {"status":2,"bytesDownloaded":632608880,"bytesTotal":1401908806}
+04:10:46.082 device: Google Pixel 9 Pro, android 17, WebView 159.0.8154.107
+04:10:46.094 urls.json: HTTP 200, application/json
+04:11:58.468 north-island: streamed 0.1 MB of 1.40 GB
+04:12:02.363 north-island: streamed 201.3 MB of 1.40 GB
+04:12:06.491 north-island: streamed 402.7 MB of 1.40 GB
+04:12:10.343 north-island: not installed, run Check file first
+04:12:10.686 north-island: streamed 604.0 MB of 1.40 GB
+04:12:15.043 north-island: streamed 805.3 MB of 1.40 GB
+04:12:19.306 north-island: streamed 1.01 GB of 1.40 GB
+04:12:23.299 north-island: streamed 1.21 GB of 1.40 GB
+04:12:27.334 north-island: sha256 MATCH (stream, 28.9 s, 49 MB/s, 1401908806 bytes) b10e1d7da65e377a9f58e5287b9df23c597e0ae329cd8dece66e523ffd8c80ae
+04:12:57.793 device: Google Pixel 9 Pro, android 17, WebView 159.0.8154.107
+04:12:57.805 urls.json: HTTP 200, application/json
+04:13:12.582 map reader: fetch. Restart the app
+04:13:13.476 map reader: fs. Restart the app
+04:13:29.301 device: Google Pixel 9 Pro, android 17, WebView 159.0.8154.107
+04:13:29.317 urls.json: HTTP 200, application/json
