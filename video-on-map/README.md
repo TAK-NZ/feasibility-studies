@@ -6,7 +6,7 @@ Can a phone's sensors place its live video on the map accurately enough to build
 
 [scripts/recorder.html](scripts/recorder.html) records video from the back camera together with orientation, motion and GPS, and saves both as files on the phone. It sends nothing anywhere: its content security policy blocks all network requests.
 
-The camera and sensors only work on a page served over HTTPS (or from `localhost`). Put the file on any HTTPS host and open it on the phone. Once loaded it needs no connection, so load it before take-off and keep the tab open and in the foreground. A phone may reload a background tab and lose an unsaved recording.
+Open it on the phone at <https://tak.nz/feasibility-studies/video-on-map/scripts/recorder.html> (GitHub Pages for this repository). The camera and sensors only work over HTTPS or from `localhost`, so any other copy needs the same. Once loaded it needs no connection, so load it before take-off and keep the tab open and in the foreground. A phone may reload a background tab and lose an unsaved recording.
 
 ## Recording
 
