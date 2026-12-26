@@ -1,0 +1,12 @@
+--- 57499fab84934ede95834f7e1c2083ba
+STUDY started 21:35:12.693 own address 10.0.2.202
+DNS 21:35:12.714 ignite.ignite-spike.local -> (no answer)
+DNS 21:35:27.025 ignite.ignite-spike.local -> 10.0.2.202 
+[21:35:34] Failed to connect to any address from IP finder (make sure IP finder addresses are correct and firewalls are disabled on all host machines): [ignite.ignite-spike.local/10.0.2.202:47501, ignite.ignite
+DNS 21:35:47.148 ignite.ignite-spike.local -> 10.0.2.202 10.0.3.240 
+[21:36:05] Failed to connect to any address from IP finder (make sure IP finder addresses are correct and firewalls are disabled on all host machines): [ignite.ignite-spike.local/10.0.2.202:47501, ignite.ignite
+--- a366413d79d649bc850d0bdd95b3c5c5
+STUDY started 21:35:21.134 own address 10.0.3.240
+DNS 21:35:21.153 ignite.ignite-spike.local -> (no answer)
+DNS 21:35:36.504 ignite.ignite-spike.local -> 10.0.2.202 
+DNS 21:35:46.577 ignite.ignite-spike.local -> 10.0.2.202 10.0.3.240 

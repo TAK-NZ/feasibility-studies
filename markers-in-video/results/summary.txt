@@ -1,0 +1,24 @@
+As sent
+  test: n=23 median 9.8% p90 11.1% min 5.7% max 11.8% inside 23/23 median angle 0.040 deg median ground 7 m
+    test helipad: n=17 median 10.1% p90 11.1% min 7.7% max 11.8% inside 17/17 median angle 0.037 deg median ground 6 m
+    test lake: n=6 median 6.3% p90 7.7% min 5.7% max 8.2% inside 6/6 median angle 1.706 deg median ground 72 m
+  tune: n=12 median 10.4% p90 11.6% min 7.2% max 11.7% inside 12/12 median angle 0.038 deg median ground 6 m
+    tune helipad: n=12 median 10.4% p90 11.6% min 7.2% max 11.7% inside 12/12 median angle 0.038 deg median ground 6 m
+    tune lake: none
+Corrected: turn -0.0336 deg, tilt +0.0133 deg, fitted on tune
+  test: n=23 median 1.5% p90 6.2% min 0.2% max 8.1% inside 22/23 median angle 0.005 deg median ground 1 m
+    test helipad: n=17 median 1.3% p90 2.1% min 0.2% max 2.1% inside 16/17 median angle 0.005 deg median ground 1 m
+    test lake: n=6 median 6.2% p90 7.6% min 5.6% max 8.1% inside 6/6 median angle 1.683 deg median ground 71 m
+  tune: n=12 median 1.6% p90 2.6% min 0.5% max 2.9% inside 12/12 median angle 0.006 deg median ground 1 m
+    tune helipad: n=12 median 1.6% p90 2.6% min 0.5% max 2.9% inside 12/12 median angle 0.006 deg median ground 1 m
+    tune lake: none
+Sensitivity: lake positions from the 16:56:42 frame, not moved to the packet time
+  test: n=23 median 10.4% p90 11.5% min 7.7% max 12.3% inside 23/23 median angle 0.040 deg median ground 7 m
+    test helipad: n=17 median 10.1% p90 11.1% min 7.7% max 11.8% inside 17/17 median angle 0.037 deg median ground 6 m
+    test lake: n=6 median 10.5% p90 11.9% min 9.1% max 12.3% inside 6/6 median angle 2.841 deg median ground 120 m
+  tune: n=12 median 10.4% p90 11.6% min 7.2% max 11.7% inside 12/12 median angle 0.038 deg median ground 6 m
+    tune helipad: n=12 median 10.4% p90 11.6% min 7.2% max 11.7% inside 12/12 median angle 0.038 deg median ground 6 m
+    tune lake: none
+Not part of the verdict, tried after seeing the results: aim from tags 18 and 19 and terrain height
+  all helipad: n=29 median 12.6% p90 18.7% min 10.8% max 19.8% inside 26/29 median angle 0.046 deg median ground 7 m
+  all lake: n=6 median 2.7% p90 5.0% min 0.7% max 5.0% inside 6/6 median angle 0.745 deg median ground 36 m

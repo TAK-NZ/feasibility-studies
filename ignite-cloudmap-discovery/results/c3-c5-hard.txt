@@ -1,0 +1,27 @@
+== hard replacement 21:52:49 UTC: victim 7833b0a570ca488eb43d1ee317707196, survivor f30df572f5ce43d2a4cf0d80cdb92ead
+before: victim servers=2, survivor servers=2
+21:52:52 STOP (hard)
+21:53:58 client keyD started right after the stop: defab9b8eb394206ac72ccabc5f0d0f6
+21:54:22 replacement RUNNING: 05ceed5dc6f143baaab8fab6dbe2b8c0
+21:54:30 f30df572f5ce43d2a4cf0d80cdb92ead shows servers=2
+21:54:32 05ceed5dc6f143baaab8fab6dbe2b8c0 shows servers=2
+== logs since the stop
+--- f30df572f5ce43d2a4cf0d80cdb92ead
+[21:52:54] Topology snapshot [ver=11, locNode=55aac7f5, servers=1, clients=0, state=ACTIVE, CPUs=2, offheap=0.4GB, heap=1.0GB]
+DNS 21:53:17.574 ignite.ignite-spike.local -> 10.0.2.125 
+[21:54:24] Topology snapshot [ver=12, locNode=55aac7f5, servers=2, clients=0, state=ACTIVE, CPUs=4, offheap=0.8GB, heap=2.0GB]
+DNS 21:54:28.985 ignite.ignite-spike.local -> 10.0.2.125 10.0.3.132 
+--- 05ceed5dc6f143baaab8fab6dbe2b8c0
+DNS 21:53:58.673 ignite.ignite-spike.local -> 10.0.2.125 
+STUDY 21:54:18.769 own address 10.0.3.132 is in DNS after 20 s
+STUDY started 21:54:18.770 own address 10.0.3.132
+DNS 21:54:18.784 ignite.ignite-spike.local -> 10.0.2.125 10.0.3.132 
+[21:54:26] Topology snapshot [ver=12, locNode=f4e12f97, servers=2, clients=0, state=ACTIVE, CPUs=4, offheap=0.8GB, heap=2.0GB]
+--- client defab9b8eb394206ac72ccabc5f0d0f6
+CLIENT 21:54:34.167 starting, discovery ignite.ignite-spike.local:47500..47600, networkaddress.cache.ttl=null
+CLIENT 21:54:41.082 JOINED in 6915 ms: servers=2 clients=1
+CLIENT 21:54:41.277 PUT keyD=from-keyD@21:54:41.269
+CLIENT 21:54:41.277 GET keyD=from-keyD@21:54:41.269
+CLIENT 21:54:41.394 TOPOLOGY servers=2 [[10.0.2.125, 127.0.0.1], [10.0.3.132, 127.0.0.1]] clients=1 cacheSize=2
+--- victim (last lines)
+[21:52:12] Topology snapshot [ver=10, locNode=d66109d2, servers=2, clients=0, state=ACTIVE, CPUs=4, offheap=0.8GB, heap=2.0GB]

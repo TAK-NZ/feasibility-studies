@@ -1,0 +1,26 @@
+== freeze 22:29:28 UTC: victim 37ac6749992f40dba3db5afe1e0dfc13, survivor 8a968e6186bf41c2aca4339a5005fe2e; failure detection timeout 30 s
+frozen
+22:29:31 FROZEN
+22:30:07 client keyE started 30 s after the freeze: a33c52fc005a4c0c86070499815f42ed
+22:30:08 survivor shows servers=1 (dropped the frozen node), 37 s after the freeze
+== survivor
+[22:30:00] Topology snapshot [ver=3, locNode=fba9d2e9, servers=1, clients=0, state=ACTIVE, CPUs=2, offheap=0.4GB, heap=1.0GB]
+== client so far
+22:30:11 now stop the frozen task and wait for the replacement
+DEACTIVATING
+22:31:25 replacement RUNNING: a324740ac8e74b6eb8df7336c9ac62db
+22:31:27 a324740ac8e74b6eb8df7336c9ac62db shows servers=2
+== client at the end
+CLIENT 22:30:47.350 starting, discovery ignite.ignite-spike.local:47500..47600, networkaddress.cache.ttl=null
+CLIENT 22:30:57.250 JOINED in 9900 ms: servers=1 clients=1
+CLIENT 22:30:57.662 PUT keyE=from-keyE@22:30:57.642
+CLIENT 22:30:57.663 GET keyE=from-keyE@22:30:57.642
+CLIENT 22:30:57.745 TOPOLOGY servers=1 [[10.0.2.126, 127.0.0.1]] clients=1 cacheSize=1
+CLIENT 22:31:20.705 TOPOLOGY servers=2 [[10.0.2.126, 127.0.0.1], [10.0.3.175, 127.0.0.1]] clients=1 cacheSize=1
+== replacement
+DNS 22:30:54.679 ignite.ignite-spike.local -> 10.0.2.126 
+DNS 22:31:14.783 ignite.ignite-spike.local -> 10.0.2.126 10.0.3.175 
+STUDY 22:31:15.788 own address 10.0.3.175 is in DNS after 21 s
+STUDY started 22:31:15.789 own address 10.0.3.175
+[22:31:20] Topology snapshot [ver=5, locNode=f9250409, servers=2, clients=1, state=ACTIVE, CPUs=6, offheap=0.8GB, heap=2.2GB]
+DONE

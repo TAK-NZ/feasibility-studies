@@ -1,0 +1,33 @@
+== freeze 21:57:34 UTC: victim 05ceed5dc6f143baaab8fab6dbe2b8c0, survivor f30df572f5ce43d2a4cf0d80cdb92ead; failure detection timeout 600 s
+frozen
+21:57:37 FROZEN
+21:58:12 client keyE started 30 s after the freeze: 24e3952f247544759753a30573568740
+22:07:45 survivor shows servers=1 (dropped the frozen node), 608 s after the freeze
+== survivor
+[22:07:35] Topology snapshot [ver=14, locNode=55aac7f5, servers=2, clients=0, state=ACTIVE, CPUs=4, offheap=0.8GB, heap=2.0GB]
+[22:07:35] Topology snapshot [ver=15, locNode=55aac7f5, servers=1, clients=0, state=ACTIVE, CPUs=2, offheap=0.4GB, heap=1.0GB]
+[22:07:36] Topology snapshot [ver=16, locNode=55aac7f5, servers=1, clients=1, state=ACTIVE, CPUs=4, offheap=0.4GB, heap=1.2GB]
+== client so far
+CLIENT 21:58:36.858 starting, discovery ignite.ignite-spike.local:47500..47600, networkaddress.cache.ttl=null
+CLIENT 22:07:37.473 JOINED in 540615 ms: servers=1 clients=1
+CLIENT 22:07:37.669 PUT keyE=from-keyE@22:07:37.663
+CLIENT 22:07:37.669 GET keyE=from-keyE@22:07:37.663
+CLIENT 22:07:37.686 TOPOLOGY servers=1 [[10.0.2.125, 127.0.0.1]] clients=1 cacheSize=2
+22:07:48 now stop the frozen task and wait for the replacement
+DEACTIVATING
+22:09:07 replacement RUNNING: b6d700ea5b284708af5484c3be6edbba
+22:09:28 b6d700ea5b284708af5484c3be6edbba shows servers=2
+== client at the end
+CLIENT 21:58:36.858 starting, discovery ignite.ignite-spike.local:47500..47600, networkaddress.cache.ttl=null
+CLIENT 22:07:37.473 JOINED in 540615 ms: servers=1 clients=1
+CLIENT 22:07:37.669 PUT keyE=from-keyE@22:07:37.663
+CLIENT 22:07:37.669 GET keyE=from-keyE@22:07:37.663
+CLIENT 22:07:37.686 TOPOLOGY servers=1 [[10.0.2.125, 127.0.0.1]] clients=1 cacheSize=2
+CLIENT 22:09:18.734 TOPOLOGY servers=2 [[10.0.2.125, 127.0.0.1], [10.0.3.93, 127.0.0.1]] clients=1 cacheSize=2
+== replacement
+DNS 22:08:43.692 ignite.ignite-spike.local -> 10.0.2.125 
+STUDY 22:09:13.794 own address 10.0.3.93 is in DNS after 30 s
+STUDY started 22:09:13.795 own address 10.0.3.93
+DNS 22:09:13.805 ignite.ignite-spike.local -> 10.0.2.125 10.0.3.93 
+[22:09:18] Topology snapshot [ver=17, locNode=6876cd4d, servers=2, clients=1, state=ACTIVE, CPUs=6, offheap=0.8GB, heap=2.2GB]
+DONE

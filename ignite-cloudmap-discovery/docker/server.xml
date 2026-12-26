@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ignite server node. Discovery as TAK Server configures it in cluster mode (TcpDiscoveryVmIpFinder, host:47500..47600,
+     local port 47500 with a range of 100); the failure detection timeout is the TAKIgniteConfig.xsd default (600 s).
+     DISCOVERY_ADDR and FAILURE_DETECTION_MS come from the environment. -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+  <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+    <property name="searchSystemEnvironment" value="true"/>
+    <property name="systemPropertiesModeName" value="SYSTEM_PROPERTIES_MODE_OVERRIDE"/>
+  </bean>
+  <bean class="org.apache.ignite.configuration.IgniteConfiguration">
+    <property name="failureDetectionTimeout" value="${FAILURE_DETECTION_MS:600000}"/>
+    <property name="metricsLogFrequency" value="0"/>
+    <property name="discoverySpi">
+      <bean class="org.apache.ignite.spi.discovery.tcp.TcpDiscoverySpi">
+        <property name="localPort" value="47500"/>
+        <property name="localPortRange" value="100"/>
+        <property name="ipFinder">
+          <bean class="org.apache.ignite.spi.discovery.tcp.ipfinder.vm.TcpDiscoveryVmIpFinder">
+            <property name="addresses">
+              <list>
+                <value>${DISCOVERY_ADDR}</value>
+              </list>
+            </property>
+          </bean>
+        </property>
+      </bean>
+    </property>
+  </bean>
+</beans>

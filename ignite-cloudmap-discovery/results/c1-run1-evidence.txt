@@ -1,0 +1,11 @@
+== run 1 (stock entrypoint: Ignite starts at once), evidence at 21:17:04 UTC
+--- task 2dd15ce4be2f4f09a38f24f70a110929
+own: 10.0.2.74; log lines: 155; 'Topology snapshot' lines: 0
+[21:12:10,068][WARNING][main][TcpDiscoverySpi] Failed to resolve address from IP finder (host is unknown): ignite.ignite-spike.local/<unresolved>:47500
+unresolved warnings: 101
+[21:12:28,716][WARNING][main][TcpDiscoverySpi] Failed to connect to any address from IP finder (make sure IP finder addresses are correct and firewalls are disabled on all host machines): [ignite.ignite-spike.local/10.0.2.74:47501
+[21:15:31,078][INFO][tcp-disco-sock-reader-[]-#4-#47][TcpDiscoverySpi] Started serving remote node connection [rmtAddr=/127.0.0.1:39402, rmtPort=39402]
+[21:15:31,078][WARNING][tcp-disco-sock-reader-[]-#4-#47][TcpDiscoverySpi] Failed to read magic header (too few bytes received) [rmtAddr=/127.0.0.1:39402, locAddr=/127.0.0.1:47500]
+[21:15:31,088][INFO][tcp-disco-sock-reader-[]-#4-#47][TcpDiscoverySpi] Finished serving remote node connection [rmtAddr=/127.0.0.1:39402, rmtPort=39402, rmtNodeId=null]
+DNS now: 10.0.2.74 10.0.3.136 
+--- task d7e005b2a8c1486695aa38db8f3e5b4c
