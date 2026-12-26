@@ -1,0 +1,34 @@
+03:32:01.136 chatham-islands: start download, wifiOnly=true, expected 5640823 bytes
+03:32:01.226 packtest-chatham-islands: progress 0%
+03:32:02.324 packtest-chatham-islands: downloadCompleted after 1 s
+03:32:02.344 chatham-islands: file 5640823 bytes, expected 5640823
+03:32:02.375 chatham-islands: registered, bounds -177.5,-44.8,-175.4,-43.2 zoom 0-15
+03:32:03.230 packtest-chatham-islands: downloadCompleted after 2 s
+03:32:03.241 chatham-islands: file 5640823 bytes, expected 5640823
+03:32:03.269 chatham-islands: registered, bounds -177.5,-44.8,-175.4,-43.2 zoom 0-15
+03:32:04.474 chatham-islands: file 5640823 bytes, expected 5640823
+03:32:04.506 chatham-islands: registered, bounds -177.5,-44.8,-175.4,-43.2 zoom 0-15
+03:32:09.362 chatham-islands: hashed 0.0 MB of 5.6 MB
+03:32:10.513 chatham-islands: sha256 MATCH (1.9 s) 85e35180fa27b0fe6cde1e596d60a2c28581548cc0be74d49f773db42f8d7add
+03:32:12.532 chatham-islands: read test (fetch) starting
+03:32:12.551 chatham-islands: 100 reference tiles loaded
+03:32:12.562 chatham-islands: reading first tile
+03:32:12.684 ERROR TypeError: Failed to fetch | TypeError: Failed to fetch
+03:32:16.602 chatham-islands: read test (fs) starting
+03:32:16.612 chatham-islands: 100 reference tiles loaded
+03:32:16.617 chatham-islands: reading first tile
+03:32:17.622 chatham-islands: read test (fs) PASS: 100/100 identical, first 32 ms, median 9.5 ms, p95 16.9 ms
+03:32:18.886 chatham-islands: probing https://localhost/_capacitor_file_/...
+03:32:18.976 chatham-islands: plain GET returned 5640823 of 5640823 bytes
+03:32:19.041 chatham-islands: fetch range 0-99: HTTP 206, content-range bytes 0-99/5640823, got 5640823 bytes, WRONG
+03:32:19.049 chatham-islands: filesystem range 0-99: got 100 bytes, CORRECT
+03:32:19.115 chatham-islands: fetch range 100-199: HTTP 206, content-range bytes 100-199/5640823, got 5640723 bytes, WRONG
+03:32:19.122 chatham-islands: filesystem range 100-199: got 100 bytes, CORRECT
+03:32:19.180 chatham-islands: fetch range 1000-1999: HTTP 206, content-range bytes 1000-1999/5640823, got 5639823 bytes, WRONG
+03:32:19.188 chatham-islands: filesystem range 1000-1999: got 1000 bytes, CORRECT
+03:32:19.194 chatham-islands: fetch range 5640723-5640822: HTTP 206, content-range bytes 5640723-5640822/5640823, got 100 bytes, CORRECT
+03:32:19.200 chatham-islands: filesystem range 5640723-5640822: got 100 bytes, CORRECT
+03:32:19.244 chatham-islands: fetch range 0-16383: HTTP 206, content-range bytes 0-16383/5640823, got 5640823 bytes, WRONG
+03:32:19.257 chatham-islands: filesystem range 0-16383: got 16384 bytes, CORRECT
+03:32:19.297 chatham-islands: fetch range 127-4222: HTTP 206, content-range bytes 127-4222/5640823, got 5640696 bytes, WRONG
+03:32:19.305 chatham-islands: filesystem range 127-4222: got 4096 bytes, CORRECT

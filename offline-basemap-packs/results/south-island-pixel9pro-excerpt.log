@@ -1,0 +1,24 @@
+# Excerpt of the Pack Test log, 2026-12-21, Pixel 9 Pro. Downloader status lines are shortened to every tenth line.
+04:14:40.904 north-island: start download, wifiOnly=true, expected 1401908806 bytes
+04:14:42.518 north-island: downloader status {"status":2,"bytesDownloaded":67824,"bytesTotal":1401908806}
+04:15:12.517 north-island: downloader status {"status":2,"bytesDownloaded":504520340,"bytesTotal":1401908806}
+04:15:52.516 north-island: downloader status {"status":2,"bytesDownloaded":1118510768,"bytesTotal":1401908806}
+04:16:14.538 north-island: downloader status {"status":2,"bytesDownloaded":1372323392,"bytesTotal":1401908806}
+04:16:15.229 packtest-north-island: downloadCompleted after 94 s
+04:16:15.277 north-island: file 1401908806 bytes, expected 1401908806
+04:16:16.514 north-island: downloader status {"status":8,"bytesDownloaded":1401908806,"bytesTotal":1401908806}
+04:16:49.192 north-island: sha256 MATCH (stream, 27.2 s, 52 MB/s, 1401908806 bytes) b10e1d7da65e377a9f58e5287b9df23c597e0ae329cd8dece66e523ffd8c80ae
+04:16:51.803 north-island: read test (fs) PASS: 100/100 identical, first 175 ms, median 21.3 ms, p95 56.2 ms
+04:18:30.639 south-island: start download, wifiOnly=true, expected 1530665872 bytes
+04:18:35.070 north-island: read test (fs) starting
+04:19:18.581 north-island: sha256 MATCH (stream, 45.5 s, 31 MB/s, 1401908806 bytes) b10e1d7da65e377a9f58e5287b9df23c597e0ae329cd8dece66e523ffd8c80ae
+04:19:24.308 north-island: read test (fs) PASS: 100/100 identical, first 22167 ms, median 37.2 ms, p95 136.9 ms
+04:20:10.722 packtest-south-island: downloadCompleted after 100 s
+04:20:10.743 south-island: file 1530665872 bytes, expected 1530665872
+04:20:10.786 south-island: registered, bounds 165.5,-47.8,174.6,-40.1 zoom 0-15
+04:20:11.557 south-island: downloader status {"status":8,"bytesDownloaded":1530665872,"bytesTotal":1530665872}
+04:20:52.067 south-island: sha256 MATCH (stream, 34.7 s, 44 MB/s, 1530665872 bytes) 5983bec6d3fa09c187cbcf043f39c63f7694323126ac25909fd93cbff4dcff62
+04:20:54.376 south-island: read test (fs) PASS: 100/100 identical, first 308 ms, median 16.9 ms, p95 50.7 ms
+04:21:08.981 browser: offline
+04:21:14.418 browser: online
+04:21:34.513 browser: offline

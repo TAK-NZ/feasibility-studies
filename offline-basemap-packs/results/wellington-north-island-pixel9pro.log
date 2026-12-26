@@ -1,0 +1,29 @@
+03:36:05.483 wellington: start download, wifiOnly=true, expected 140800914 bytes
+03:36:05.545 packtest-wellington: progress 0%
+03:36:14.237 packtest-wellington: downloadCompleted after 9 s
+03:36:14.266 wellington: file 140800914 bytes, expected 140800914
+03:36:14.312 wellington: registered, bounds 174.5,-41.8,176.4,-40.5 zoom 0-15
+03:36:14.655 packtest-wellington: downloadCompleted after 9 s
+03:36:14.669 wellington: file 140800914 bytes, expected 140800914
+03:36:14.696 wellington: registered, bounds 174.5,-41.8,176.4,-40.5 zoom 0-15
+03:36:24.148 wellington: hashed 0.0 MB of 140.8 MB
+03:36:30.321 wellington: read test (fs) starting
+03:36:30.341 wellington: 100 reference tiles loaded
+03:36:30.342 wellington: reading first tile
+03:36:32.743 wellington: read test (fs) PASS: 100/100 identical, first 72 ms, median 13.7 ms, p95 70.2 ms
+03:36:49.202 north-island: start download, wifiOnly=true, expected 1401908806 bytes
+03:36:49.246 packtest-north-island: progress 0%
+03:37:07.193 wellington: hashed 104.9 MB of 140.8 MB
+03:37:28.626 wellington: sha256 MATCH (65.2 s) 27ad15349898d4a68b05281f96d314d16c931ec574f0a8250d9a1dc1a9fb2224
+03:38:24.527 packtest-north-island: downloadCompleted after 95 s
+03:38:24.571 north-island: file 1401908806 bytes, expected 1401908806
+03:38:25.035 packtest-north-island: downloadCompleted after 96 s
+03:38:25.066 north-island: file 1401908806 bytes, expected 1401908806
+03:38:33.386 north-island: registered, bounds 172.5,-41.8,178.9,-34.2 zoom 0-15
+03:38:33.405 north-island: registered, bounds 172.5,-41.8,178.9,-34.2 zoom 0-15
+03:38:39.510 north-island: hashed 0.0 MB of 1.40 GB
+03:38:40.298 north-island: read test (fs) starting
+03:38:40.309 north-island: 100 reference tiles loaded
+03:38:40.310 north-island: reading first tile
+03:38:43.902 north-island: read test (fs) PASS: 100/100 identical, first 72 ms, median 25.3 ms, p95 86.4 ms
+03:38:44.416 log copied
