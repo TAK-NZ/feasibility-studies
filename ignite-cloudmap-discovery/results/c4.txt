@@ -1,0 +1,22 @@
+== C4 21:44:57 UTC; servers: e72e5909751b4007a45f9275ed98b0c8 f30df572f5ce43d2a4cf0d80cdb92ead 
+21:45:04 client A task c0117b41f4564b22b81094f2453608f2
+21:45:49 client B task 039e3f3bea03461c97d1c4b29d8388d6
+--- client c0117b41f4564b22b81094f2453608f2
+CLIENT 21:45:31.893 starting, discovery ignite.ignite-spike.local:47500..47600, networkaddress.cache.ttl=null
+CLIENT 21:45:38.911 JOINED in 7018 ms: servers=2 clients=1
+CLIENT 21:45:39.441 PUT keyA=from-keyA@21:45:39.381
+CLIENT 21:45:39.441 GET keyA=from-keyA@21:45:39.381
+CLIENT 21:45:39.497 TOPOLOGY servers=2 [[10.0.2.125, 127.0.0.1], [10.0.3.225, 127.0.0.1]] clients=1 cacheSize=1
+CLIENT 21:46:40.751 TOPOLOGY servers=2 [[10.0.2.125, 127.0.0.1], [10.0.3.225, 127.0.0.1]] clients=2 cacheSize=1
+CLIENT 21:46:44.766 TOPOLOGY servers=2 [[10.0.2.125, 127.0.0.1], [10.0.3.225, 127.0.0.1]] clients=2 cacheSize=2
+CLIENT 21:47:19.918 ENTRIES keyA=from-keyA@21:45:39.381; keyB=from-keyB@21:46:44.029; 
+CLIENT 21:47:20.087 DONE
+--- client 039e3f3bea03461c97d1c4b29d8388d6
+CLIENT 21:46:33.649 starting, discovery ignite.ignite-spike.local:47500..47600, networkaddress.cache.ttl=null
+CLIENT 21:46:43.727 JOINED in 10079 ms: servers=2 clients=2
+CLIENT 21:46:44.120 PUT keyB=from-keyB@21:46:44.029
+CLIENT 21:46:44.121 GET keyB=from-keyB@21:46:44.029
+CLIENT 21:46:44.232 TOPOLOGY servers=2 [[10.0.2.125, 127.0.0.1], [10.0.3.225, 127.0.0.1]] clients=2 cacheSize=2
+CLIENT 21:47:20.390 TOPOLOGY servers=2 [[10.0.2.125, 127.0.0.1], [10.0.3.225, 127.0.0.1]] clients=1 cacheSize=2
+CLIENT 21:47:44.505 ENTRIES keyA=from-keyA@21:45:39.381; keyB=from-keyB@21:46:44.029; 
+CLIENT 21:47:44.720 DONE
