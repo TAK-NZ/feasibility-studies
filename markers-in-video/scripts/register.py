@@ -20,7 +20,7 @@ def mask(shape, bottom):
     return out
 
 
-def fit(clean='lk189.png', damaged='full/s11286.png', ratio=0.8):
+def fit(clean='lake_clean.png', damaged='lake_damaged.png', ratio=0.8):
     a = cv2.imread(str(DATA / clean), cv2.IMREAD_GRAYSCALE)
     b = cv2.imread(str(DATA / damaged), cv2.IMREAD_GRAYSCALE)
     sift = cv2.SIFT_create(contrastThreshold=0.01)

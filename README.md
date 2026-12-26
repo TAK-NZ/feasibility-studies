@@ -10,6 +10,7 @@ Each study gets its own folder. It states the question and the pass/fail criteri
 |---|---|---|---|
 | [drift-hindcast](drift-hindcast) | Is an OpenDrift ocean drift and search-area service for New Zealand SAR worth building on free data only (Copernicus Marine currents, GFS and ECMWF winds)? | **No-go as specified.** The model beat the hand-calculation baseline by 23.6% at 24 h (target: 30%). The 95% contour held 92% of observed endpoints, but only after a tuned layer outside OpenDrift. See the report. | 2026-11 |
 | [offline-basemap-packs](offline-basemap-packs) | Can the CloudTAK iOS and Android apps download regional LINZ vector basemap packs (PMTiles files of up to 1.5 GB) and draw a complete map from them with no connection? | **Go on Android with one condition, iOS untested.** Packs of up to 1.5 GB download, resume and read fine on a Pixel 9 Pro, but only through a native file reader, because Capacitor's Android WebView file server breaks Range requests. See the report. | 2026-12 |
+| [markers-in-video](markers-in-video) | Would map markers drawn into a drone video from its MISB 0601 telemetry land close enough to the things they mark? | **No verdict: sample too small** (two views, three needed). The telemetry as sent missed both error targets (median 9.8% of frame width, target 5%). Public samples from 2009 only. See the report. | 2026-12 |
 
 ## Adding a study
 
