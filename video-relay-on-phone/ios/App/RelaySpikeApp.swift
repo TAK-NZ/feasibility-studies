@@ -1,6 +1,7 @@
 import CoreLocation
 import Relay
 import SwiftUI
+import UIKit
 
 /// Value of a launch argument such as `-rtsp <url>`.
 func argument(_ name: String) -> String? {
@@ -36,6 +37,8 @@ final class Model: ObservableObject {
 
     init() {
         guard let rtsp = argument("rtsp"), let srt = argument("srt") else { return }
+        // so the screen-on runs stay screen on; locking the phone still works
+        UIApplication.shared.isIdleTimerDisabled = true
         if argument("background") != "off" { location.start() }
 
         var error: NSError?
