@@ -1,0 +1,47 @@
+# Builds the unsigned iOS test app of the video-relay-on-phone study, for AWS Device Farm
+name: video-relay iOS build
+
+on:
+  push:
+    branches: [video-relay-on-phone]
+    paths:
+      - video-relay-on-phone/ios/**
+      - video-relay-on-phone/relay/**
+      - .github/workflows/video-relay-ios.yml
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.5'
+          cache-dependency-path: video-relay-on-phone/relay/go.sum
+      - name: Build the relay framework
+        working-directory: video-relay-on-phone/relay
+        run: |
+          go install golang.org/x/mobile/cmd/gomobile golang.org/x/mobile/cmd/gobind
+          export PATH="$PATH:$(go env GOPATH)/bin"
+          gomobile bind -target=ios -iosversion=16.4 -ldflags="-s -w" -o ../ios/Relay.xcframework .
+      - name: Build the app
+        working-directory: video-relay-on-phone/ios
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild archive -project RelaySpike.xcodeproj -scheme RelaySpike \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/RelaySpike.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$RUNNER_TEMP/RelaySpike.xcarchive/Products/Applications/RelaySpike.app" "$RUNNER_TEMP/ipa/Payload/"
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$RUNNER_TEMP/RelaySpike-unsigned.ipa" Payload)
+          ls -l "$RUNNER_TEMP/RelaySpike-unsigned.ipa"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: relay-spike-ipa
+          path: ${{ runner.temp }}/RelaySpike-unsigned.ipa
+          retention-days: 7

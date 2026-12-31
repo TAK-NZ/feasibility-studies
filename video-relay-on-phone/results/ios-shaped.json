@@ -1,0 +1,39 @@
+{
+  "device": "Apple iPhone 17 Pro",
+  "os": "26.3.1",
+  "phases": [
+    {
+      "name": "shaped",
+      "seconds": 600,
+      "screen": "on",
+      "background": "on",
+      "statusAtStart": "{\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":2374064,\"bytesOut\":2374064,\"droppedChunks\":0,\"srtRetransmitted\":65,\"srtSendDropped\":0,\"error\":\"\"}",
+      "start": "2026-12-31T01:28:13.899450+00:00",
+      "end": "2026-12-31T01:38:13.946331+00:00",
+      "statusAtEnd": "{\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":123088112,\"bytesOut\":123088112,\"droppedChunks\":0,\"srtRetransmitted\":4269,\"srtSendDropped\":0,\"error\":\"\"}",
+      "history": [
+        "2026-12-31T01:28:02Z state=inactive unlocked=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":200032,\"bytesOut\":200032,\"droppedChunks\":0,\"srtRetransmitted\":0,\"srtSendDropped\":0,\"error\":\"\"}",
+        "2026-12-31T01:28:32Z state=active unlocked=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":6197044,\"bytesOut\":6197044,\"droppedChunks\":0,\"srtRetransmitted\":191,\"srtSendDropped\":0,\"error\":\"\"}",
+        "2026-12-31T01:29:02Z state=active unlocked=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":12271700,\"bytesOut\":12271700,\"droppedChunks\":0,\"srtRetransmitted\":383,\"srtSendDropped\":0,\"error\":\"\"}",
+        "2026-12-31T01:29:32Z state=active unlocked=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":18268712,\"bytesOut\":18268712,\"droppedChunks\":0,\"srtRetransmitted\":564,\"srtSendDropped\":0,\"error\":\"\"}",
+        "2026-12-31T01:30:02Z state=active unlocked=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":24342052,\"bytesOut\":24342052,\"droppedChunks\":0,\"srtRetransmitted\":751,\"srtSendDropped\":0,\"error\":\"\"}",
+        "2026-12-31T01:30:32Z state=active unlocked=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":30339064,\"bytesOut\":30339064,\"droppedChunks\":0,\"srtRetransmitted\":955,\"srtSendDropped\":0,\"error\":\"\"}",
+        "2026-12-31T01:31:02Z state=active unlocked=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":36413720,\"bytesOut\":36413720,\"droppedChunks\":0,\"srtRetransmitted\":1164,\"srtSendDropped\":0,\"error\":\"\"}",
+        "2026-12-31T01:31:32Z state=active unlocked=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":42410732,\"bytesOut\":42410732,\"droppedChunks\":0,\"srtRetransmitted\":1384,\"srtSendDropped\":0,\"error\":\"\"}",
+        "2026-12-31T01:32:02Z state=active unlocked=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":48485388,\"bytesOut\":48485388,\"droppedChunks\":0,\"srtRetransmitted\":1594,\"srtSendDropped\":0,\"error\":\"\"}",
+        "2026-12-31T01:32:32Z state=active unlocked=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":54482400,\"bytesOut\":54482400,\"droppedChunks\":0,\"srtRetransmitted\":1798,\"srtSendDropped\":0,\"error\":\"\"}",
+        "2026-12-31T01:33:02Z state=active unlocked=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":60557056,\"bytesOut\":60557056,\"droppedChunks\":0,\"srtRetransmitted\":2032,\"srtSendDropped\":0,\"error\":\"\"}",
+        "2026-12-31T01:33:32Z state=active unlocked=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":66554068,\"bytesOut\":66554068,\"droppedChunks\":0,\"srtRetransmitted\":2229,\"srtSendDropped\":0,\"error\":\"\"}",
+        "2026-12-31T01:34:02Z state=active unlocked=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":72627408,\"bytesOut\":72627408,\"droppedChunks\":0,\"srtRetransmitted\":2437,\"srtSendDropped\":0,\"error\":\"\"}",
+        "2026-12-31T01:34:32Z state=active unlocked=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":78624420,\"bytesOut\":78624420,\"droppedChunks\":0,\"srtRetransmitted\":2696,\"srtSendDropped\":0,\"error\":\"\"}",
+        "2026-12-31T01:35:02Z state=active unlocked=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":84699076,\"bytesOut\":84699076,\"droppedChunks\":0,\"srtRetransmitted\":2904,\"srtSendDropped\":0,\"error\":\"\"}",
+        "2026-12-31T01:35:32Z state=active unlocked=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":90696088,\"bytesOut\":90696088,\"droppedChunks\":0,\"srtRetransmitted\":3094,\"srtSendDropped\":0,\"error\":\"\"}",
+        "2026-12-31T01:36:02Z state=active unlocked=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":96770744,\"bytesOut\":96770744,\"droppedChunks\":0,\"srtRetransmitted\":3315,\"srtSendDropped\":0,\"error\":\"\"}",
+        "2026-12-31T01:36:32Z state=active unlocked=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":102767756,\"bytesOut\":102767756,\"droppedChunks\":0,\"srtRetransmitted\":3564,\"srtSendDropped\":0,\"error\":\"\"}",
+        "2026-12-31T01:37:02Z state=active unlocked=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":108841096,\"bytesOut\":108841096,\"droppedChunks\":0,\"srtRetransmitted\":3754,\"srtSendDropped\":0,\"error\":\"\"}",
+        "2026-12-31T01:37:32Z state=active unlocked=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":114838108,\"bytesOut\":114838108,\"droppedChunks\":0,\"srtRetransmitted\":3957,\"srtSendDropped\":0,\"error\":\"\"}",
+        "2026-12-31T01:38:02Z state=active unlocked=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":120912764,\"bytesOut\":120912764,\"droppedChunks\":0,\"srtRetransmitted\":4192,\"srtSendDropped\":0,\"error\":\"\"}"
+      ]
+    }
+  ]
+}

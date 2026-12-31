@@ -4,3 +4,13 @@ data/
 __pycache__/
 *.nc
 .DS_Store
+
+# video-relay-on-phone build products
+video-relay-on-phone/android/.gradle/
+video-relay-on-phone/android/build/
+video-relay-on-phone/android/app/build/
+video-relay-on-phone/android/app/libs/
+video-relay-on-phone/android/local.properties
+video-relay-on-phone/ios/Relay.xcframework/
+video-relay-on-phone/ios/RelaySpike.xcodeproj/
+video-relay-on-phone/ios/Info.plist

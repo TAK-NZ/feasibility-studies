@@ -1,0 +1,24 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'nz.tak.relayspike'
+    compileSdk 37
+
+    defaultConfig {
+        applicationId 'nz.tak.relayspike'
+        minSdk 26
+        targetSdk 37
+        versionCode 1
+        versionName '1'
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+}
+
+dependencies {
+    // Built from ../../relay with gomobile, see the study README
+    implementation files('libs/relay.aar')
+}

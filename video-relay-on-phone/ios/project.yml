@@ -1,0 +1,30 @@
+# xcodegen generates RelaySpike.xcodeproj from this file
+name: RelaySpike
+options:
+  bundleIdPrefix: nz.tak
+  deploymentTarget:
+    iOS: "16.4"
+targets:
+  RelaySpike:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      # Built from ../relay with gomobile, see the study README
+      - framework: Relay.xcframework
+        embed: false
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Relay spike
+        UILaunchScreen: {}
+        UIBackgroundModes: [location]
+        NSLocationWhenInUseUsageDescription: Keeps the relay running while the screen is locked.
+        NSLocalNetworkUsageDescription: Reads video from a drone controller on the local network.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: nz.tak.relayspike
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        # the Go runtime resolves names with the system resolver
+        OTHER_LDFLAGS: -lresolv
