@@ -34,6 +34,18 @@ final class Model: ObservableObject {
     @Published var text = "no rtsp and srt arguments"
     private let location = LocationKeeper()
     private var timer: Timer?
+    private var ticks = 0
+    /// The app state every 30 s, as evidence for a screen-locked run.
+    @Published var history = ""
+
+    private func note() {
+        ticks += 1
+        guard ticks % 30 == 1 else { return }
+        let names = ["active", "inactive", "background"]
+        let app = UIApplication.shared
+        history += "\(ISO8601DateFormatter().string(from: Date())) state=\(names[app.applicationState.rawValue])"
+            + " unlocked=\(app.isProtectedDataAvailable) \(RelayStatus())\n"
+    }
 
     init() {
         guard let rtsp = argument("rtsp"), let srt = argument("srt") else { return }
@@ -48,6 +60,7 @@ final class Model: ObservableObject {
         }
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             self?.text = RelayStatus()
+            self?.note()
         }
     }
 }
@@ -58,10 +71,16 @@ struct RelaySpikeApp: App {
 
     var body: some Scene {
         WindowGroup {
-            Text(model.text)
-                .font(.system(.footnote, design: .monospaced))
-                .padding()
-                .accessibilityIdentifier("status")
+            VStack {
+                Text(model.text)
+                    .accessibilityIdentifier("status")
+                ScrollView {
+                    Text(model.history)
+                        .accessibilityIdentifier("history")
+                }
+            }
+            .font(.system(.footnote, design: .monospaced))
+            .padding()
         }
     }
 }

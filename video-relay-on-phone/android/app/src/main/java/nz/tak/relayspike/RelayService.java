@@ -7,7 +7,10 @@ import android.app.Service;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.net.wifi.WifiManager;
+import android.os.BatteryManager;
+import android.os.Handler;
 import android.os.IBinder;
+import android.os.Looper;
 import android.os.PowerManager;
 import android.util.Log;
 
@@ -17,6 +20,20 @@ import relay.Relay;
 public class RelayService extends Service {
     private PowerManager.WakeLock wakeLock;
     private WifiManager.WifiLock wifiLock;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+
+    /** Puts the screen and power state in the log, as evidence for a screen-off run. */
+    private final Runnable report = new Runnable() {
+        @Override
+        public void run() {
+            PowerManager power = getSystemService(PowerManager.class);
+            Log.i("RelaySpike", "interactive=" + power.isInteractive()
+                    + " idle=" + power.isDeviceIdleMode()
+                    + " charging=" + getSystemService(BatteryManager.class).isCharging()
+                    + " " + Relay.status());
+            handler.postDelayed(this, 30_000);
+        }
+    };
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
@@ -41,6 +58,9 @@ public class RelayService extends Service {
             try {
                 Relay.stop();
                 Relay.start(intent.getStringExtra("rtsp"), intent.getStringExtra("srt"));
+                Log.i("RelaySpike", "started");
+                handler.removeCallbacks(report);
+                report.run();
             } catch (Exception e) {
                 Log.e("RelaySpike", "start failed", e);
             }
@@ -50,6 +70,7 @@ public class RelayService extends Service {
 
     @Override
     public void onDestroy() {
+        handler.removeCallbacks(report);
         Relay.stop();
         if (wakeLock != null) {
             wakeLock.release();

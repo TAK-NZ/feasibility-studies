@@ -2,9 +2,11 @@ package nz.tak.relayspike;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.util.Base64;
 import android.view.WindowManager;
 import android.widget.TextView;
@@ -12,8 +14,8 @@ import android.widget.TextView;
 import relay.Relay;
 
 /**
- * Starts the relay with the URLs in the "rtsp" and "srt" extras and shows its status. An extra may
- * be given as "b64:" and Base64, to get "&" through a shell unharmed.
+ * Starts the relay from a link and shows its status. The link is relayspike://start/ followed by
+ * URL-safe Base64 of the RTSP URL, a newline and the SRT URL, so that no shell sees an "&".
  */
 public class MainActivity extends Activity {
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -44,19 +46,13 @@ public class MainActivity extends Activity {
     }
 
     private void start(Intent intent) {
-        String rtsp = decode(intent.getStringExtra("rtsp"));
-        String srt = decode(intent.getStringExtra("srt"));
-        if (rtsp == null || srt == null) {
+        Uri link = intent.getData();
+        Log.i("RelaySpike", "activity: link " + (link != null));
+        if (link == null) {
             return;
         }
-        startForegroundService(new Intent(this, RelayService.class).putExtra("rtsp", rtsp).putExtra("srt", srt));
-    }
-
-    private static String decode(String value) {
-        if (value == null || !value.startsWith("b64:")) {
-            return value;
-        }
-        return new String(Base64.decode(value.substring(4), Base64.DEFAULT));
+        String[] urls = new String(Base64.decode(link.getLastPathSegment(), Base64.URL_SAFE)).split("\n");
+        startForegroundService(new Intent(this, RelayService.class).putExtra("rtsp", urls[0]).putExtra("srt", urls[1]));
     }
 
     @Override

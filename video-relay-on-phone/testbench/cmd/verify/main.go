@@ -27,7 +27,12 @@ type session struct {
 	LastSeq   uint32    `json:"lastSeq"`
 	BadKLV    int       `json:"badKlv"`
 	Frames    int       `json:"frames"`
-	MaxGapSec float64   `json:"maxGapSec"`
+	Gaps      []gap     `json:"gaps,omitempty"` // silences over a second
+}
+
+type gap struct {
+	End time.Time `json:"end"`
+	Sec float64   `json:"sec"`
 }
 
 func main() {
@@ -84,8 +89,8 @@ func read(u *base.URL, out *json.Encoder) {
 		now := time.Now()
 		if s.Start.IsZero() {
 			s.Start = now
-		} else if gap := now.Sub(s.Last).Seconds(); gap > s.MaxGapSec {
-			s.MaxGapSec = gap
+		} else if sec := now.Sub(s.Last).Seconds(); sec > 1 {
+			s.Gaps = append(s.Gaps, gap{End: now, Sec: sec})
 		}
 		s.Last = now
 	}
