@@ -19,15 +19,15 @@ import (
 )
 
 type session struct {
-	Kind      string    `json:"kind"`
-	Start     time.Time `json:"start"`
-	Last      time.Time `json:"last"`
-	KLV       int       `json:"klv"`
-	FirstSeq  uint32    `json:"firstSeq"`
-	LastSeq   uint32    `json:"lastSeq"`
-	BadKLV    int       `json:"badKlv"`
-	Frames    int       `json:"frames"`
-	Gaps      []gap     `json:"gaps,omitempty"` // silences over a second
+	Kind     string    `json:"kind"`
+	Start    time.Time `json:"start"`
+	Last     time.Time `json:"last"`
+	KLV      int       `json:"klv"`
+	FirstSeq uint32    `json:"firstSeq"`
+	LastSeq  uint32    `json:"lastSeq"`
+	BadKLV   int       `json:"badKlv"`
+	Frames   int       `json:"frames"`
+	Gaps     []gap     `json:"gaps,omitempty"` // silences over a second
 }
 
 type gap struct {

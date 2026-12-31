@@ -28,6 +28,19 @@ the test setup keeps the phone awake and C3 is not judged.
 Percentages count from the first to the last item that arrived, and a run must cover at least 95%
 of its planned length.
 
+## Condition added during the study
+
+31 December 2026, after short trial runs and before any iOS run counted: AWS Device Farm iPhones
+cannot be locked. Appium's `mobile: lock` times out, and three power-button and lock-key HID events
+did nothing. **C3 cannot be judged on iOS.** Added:
+
+| ID | Criterion | Pass |
+|---|---|---|
+| C3b | iOS, 30 minutes with another app in front (relay app in the background, screen on; location background mode on) | same as C2 |
+
+C3b control: the same for 10 minutes with the location background mode off. If that stream also
+survives, C3b is not judged. C3b does not show that the relay survives a locked screen.
+
 ## Not covered
 
 A real controller, push (the controller connecting to the phone), a phone hotspot, a wired

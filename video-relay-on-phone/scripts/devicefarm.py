@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Run the relay test app on an AWS Device Farm phone, one phase after another.
 
-A phase is `name:seconds:screen:background`, for example `locked:1800:locked:on`. The script
+A phase is `name:seconds:screen:location`, for example `locked:1800:locked:on`. screen is `on`,
+`locked` or (iOS) `background`; location is the iOS location background mode, `on` or `off`. The script
 records when each phase ran; scripts/analyse.py matches that with what the server received.
 
 Needs RTSP_URL and SRT_URL in the environment.
@@ -85,10 +86,26 @@ def terminate(driver, platform):
 
 
 def lock(driver, platform):
+    """Turns the screen off. Returns how, for the record."""
     if platform == "ios":
-        driver.execute_script("mobile: lock", {})
+        try:
+            driver.execute_script("mobile: lock", {})
+            return "mobile: lock"
+        except Exception as e:
+            log("mobile: lock failed:", str(e).splitlines()[0][:200])
+        try:  # the power button as a HID event (consumer page, usage 0x30)
+            driver.execute_script("mobile: performIoHidEvent", {"page": 12, "usage": 48, "durationSeconds": 0.1})
+            time.sleep(3)
+            if driver.execute_script("mobile: isLocked"):
+                return "power button event"
+        except Exception as e:
+            log("power button event failed:", str(e).splitlines()[0][:200])
+        # last resort: another app in front, which puts ours in the background
+        driver.execute_script("mobile: activateApp", {"bundleId": "com.apple.Preferences"})
+        return "background only"
     else:
         driver.press_keycode(223)  # sleep; "mobile: lock" times out on some phones
+        return "sleep key"
 
 
 def unlock(driver, platform):
@@ -109,8 +126,14 @@ def run_phase(driver, platform, phase):
     record["statusAtStart"] = status(driver, platform)
     log(name, "status", record["statusAtStart"])
     record["start"] = now()
+    if screen == "background":
+        driver.execute_script("mobile: activateApp", {"bundleId": "com.apple.Preferences"})
+        time.sleep(3)
+        record["inFront"] = driver.execute_script("mobile: activeAppInfo").get("bundleId")
+        log(name, "in front:", record["inFront"])
     if screen == "locked":
-        lock(driver, platform)
+        record["lockMethod"] = lock(driver, platform)
+        log(name, "lock method:", record["lockMethod"])
         time.sleep(3)
         record["lockedAtStart"] = driver.execute_script("mobile: isLocked")
         log(name, "locked:", record["lockedAtStart"])
@@ -124,8 +147,17 @@ def run_phase(driver, platform, phase):
     if screen == "locked":
         record["lockedAtEnd"] = driver.execute_script("mobile: isLocked")
     record["end"] = now()
+    if screen == "background":
+        record["inFrontAtEnd"] = driver.execute_script("mobile: activeAppInfo").get("bundleId")
+        driver.execute_script("mobile: activateApp", {"bundleId": BUNDLE})
+        time.sleep(3)
     if screen == "locked":
-        unlock(driver, platform)
+        try:
+            unlock(driver, platform)
+        except Exception as e:
+            log("unlock failed:", str(e).splitlines()[0][:200])
+        if platform == "ios":
+            driver.execute_script("mobile: activateApp", {"bundleId": BUNDLE})
         time.sleep(3)
     try:
         record["statusAtEnd"] = status(driver, platform)
@@ -199,6 +231,10 @@ def main():
                 json.dump(result, f, indent=2)
     finally:
         if driver:
+            try:  # a phone can go on running the app for a while after its session ends
+                terminate(driver, args.platform)
+            except Exception:
+                pass
             try:
                 driver.quit()
             except Exception:
