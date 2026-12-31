@@ -1,0 +1,11 @@
+Apple iPhone 17 Pro, 26.3.1
+  control       600 s  sessions 1  KLV 246/246 (100.000%)  bad 0  frames 738/738 (100.000%)  covered 0.4%  longest gap 0.0 s
+  screenon      600 s  sessions 1  KLV 6126/6126 (100.000%)  bad 0  frames 18378/18378 (100.000%)  covered 100.0%  longest gap 0.0 s
+  background   1800 s  sessions 1  KLV 18306/18306 (100.000%)  bad 0  frames 54917/54918 (99.998%)  covered 100.2%  longest gap 0.0 s
+Google Pixel 9 Pro XL, 17
+  screenon      600 s  sessions 1  KLV 6111/6111 (100.000%)  bad 0  frames 18334/18333 (100.005%)  covered 100.0%  longest gap 0.0 s
+  locked       1800 s  sessions 1  KLV 18195/18196 (99.995%)  bad 0  frames 54586/54588 (99.996%)  covered 100.2%  longest gap 2.2 s
+Apple iPhone 17 Pro, 26.3.1
+  shaped        600 s  sessions 1  KLV 6124/6124 (100.000%)  bad 0  frames 18374/18372 (100.011%)  covered 100.0%  longest gap 0.0 s
+Google Pixel 9 Pro XL, 17
+  shaped        600 s  sessions 1  KLV 6111/6111 (100.000%)  bad 0  frames 18335/18333 (100.011%)  covered 100.0%  longest gap 0.0 s

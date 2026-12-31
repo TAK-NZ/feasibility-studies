@@ -1,0 +1,53 @@
+{
+  "device": "Google Pixel 9 Pro XL",
+  "os": "17",
+  "phases": [
+    {
+      "name": "screenon",
+      "seconds": 600,
+      "screen": "on",
+      "background": "on",
+      "statusAtStart": "{\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":2018744,\"bytesOut\":2018744,\"droppedChunks\":0,\"srtRetransmitted\":77,\"srtSendDropped\":0,\"error\":\"\"}",
+      "start": "2026-12-31T00:18:25.917770+00:00",
+      "end": "2026-12-31T00:28:26.192602+00:00",
+      "statusAtEnd": "{\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":122765692,\"bytesOut\":122765692,\"droppedChunks\":0,\"srtRetransmitted\":5486,\"srtSendDropped\":0,\"error\":\"\"}",
+      "history": [
+        "12-31 00:22:43.834 21512 21512 I RelaySpike: interactive=true idle=false charging=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":54332376,\"bytesOut\":54332376,\"droppedChunks\":0,\"srtRetransmitted\":2214,\"srtSendDropped\":0,\"error\":\"\"}",
+        "12-31 00:23:13.836 21512 21512 I RelaySpike: interactive=true idle=false charging=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":60353076,\"bytesOut\":60353076,\"droppedChunks\":0,\"srtRetransmitted\":2517,\"srtSendDropped\":0,\"error\":\"\"}",
+        "12-31 00:23:43.840 21512 21512 I RelaySpike: interactive=true idle=false charging=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":66404044,\"bytesOut\":66404044,\"droppedChunks\":0,\"srtRetransmitted\":2800,\"srtSendDropped\":0,\"error\":\"\"}",
+        "12-31 00:24:13.844 21512 21512 I RelaySpike: interactive=true idle=false charging=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":72423428,\"bytesOut\":72423428,\"droppedChunks\":0,\"srtRetransmitted\":3164,\"srtSendDropped\":0,\"error\":\"\"}",
+        "12-31 00:24:43.848 21512 21512 I RelaySpike: interactive=true idle=false charging=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":78477028,\"bytesOut\":78477028,\"droppedChunks\":0,\"srtRetransmitted\":3463,\"srtSendDropped\":0,\"error\":\"\"}",
+        "12-31 00:25:13.852 21512 21512 I RelaySpike: interactive=true idle=false charging=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":84499044,\"bytesOut\":84499044,\"droppedChunks\":0,\"srtRetransmitted\":3736,\"srtSendDropped\":0,\"error\":\"\"}",
+        "12-31 00:25:43.854 21512 21512 I RelaySpike: interactive=true idle=false charging=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":90550012,\"bytesOut\":90550012,\"droppedChunks\":0,\"srtRetransmitted\":3901,\"srtSendDropped\":0,\"error\":\"\"}",
+        "12-31 00:26:13.857 21512 21512 I RelaySpike: interactive=true idle=false charging=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":96570712,\"bytesOut\":96570712,\"droppedChunks\":0,\"srtRetransmitted\":4320,\"srtSendDropped\":0,\"error\":\"\"}",
+        "12-31 00:26:43.861 21512 21512 I RelaySpike: interactive=true idle=false charging=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":102621680,\"bytesOut\":102621680,\"droppedChunks\":0,\"srtRetransmitted\":4488,\"srtSendDropped\":0,\"error\":\"\"}",
+        "12-31 00:27:13.865 21512 21512 I RelaySpike: interactive=true idle=false charging=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":108642380,\"bytesOut\":108642380,\"droppedChunks\":0,\"srtRetransmitted\":4808,\"srtSendDropped\":0,\"error\":\"\"}",
+        "12-31 00:27:43.870 21512 21512 I RelaySpike: interactive=true idle=false charging=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":114693348,\"bytesOut\":114693348,\"droppedChunks\":0,\"srtRetransmitted\":5079,\"srtSendDropped\":0,\"error\":\"\"}",
+        "12-31 00:28:13.871 21512 21512 I RelaySpike: interactive=true idle=false charging=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":120712732,\"bytesOut\":120712732,\"droppedChunks\":0,\"srtRetransmitted\":5414,\"srtSendDropped\":0,\"error\":\"\"}"
+      ]
+    },
+    {
+      "name": "locked",
+      "seconds": 1800,
+      "screen": "locked",
+      "background": "on",
+      "statusAtStart": "{\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":2030588,\"bytesOut\":2030588,\"droppedChunks\":0,\"srtRetransmitted\":86,\"srtSendDropped\":0,\"error\":\"\"}",
+      "start": "2026-12-31T00:28:48.674615+00:00",
+      "lockedAtStart": true,
+      "lockedAtEnd": true,
+      "end": "2026-12-31T00:58:52.506761+00:00",
+      "statusAtEnd": "{\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":365887480,\"bytesOut\":365887480,\"droppedChunks\":0,\"srtRetransmitted\":14753,\"srtSendDropped\":37,\"error\":\"\"}",
+      "history": [
+        "12-31 00:54:38.126 23775 23775 I RelaySpike: interactive=false idle=false charging=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":314225268,\"bytesOut\":314225268,\"droppedChunks\":0,\"srtRetransmitted\":12740,\"srtSendDropped\":37,\"error\":\"\"}",
+        "12-31 00:55:08.154 23775 23775 I RelaySpike: interactive=false idle=false charging=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":320242020,\"bytesOut\":320242020,\"droppedChunks\":0,\"srtRetransmitted\":12861,\"srtSendDropped\":37,\"error\":\"\"}",
+        "12-31 00:55:38.174 23775 23775 I RelaySpike: interactive=false idle=false charging=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":326300884,\"bytesOut\":326300884,\"droppedChunks\":0,\"srtRetransmitted\":13142,\"srtSendDropped\":37,\"error\":\"\"}",
+        "12-31 00:56:08.207 23775 23775 I RelaySpike: interactive=false idle=false charging=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":332318952,\"bytesOut\":332318952,\"droppedChunks\":0,\"srtRetransmitted\":13380,\"srtSendDropped\":37,\"error\":\"\"}",
+        "12-31 00:56:38.241 23775 23775 I RelaySpike: interactive=false idle=false charging=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":338392292,\"bytesOut\":338392292,\"droppedChunks\":0,\"srtRetransmitted\":13640,\"srtSendDropped\":37,\"error\":\"\"}",
+        "12-31 00:57:08.274 23775 23775 I RelaySpike: interactive=false idle=false charging=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":344399832,\"bytesOut\":344399832,\"droppedChunks\":0,\"srtRetransmitted\":13843,\"srtSendDropped\":37,\"error\":\"\"}",
+        "12-31 00:57:38.308 23775 23775 I RelaySpike: interactive=false idle=false charging=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":350478436,\"bytesOut\":350478436,\"droppedChunks\":0,\"srtRetransmitted\":14094,\"srtSendDropped\":37,\"error\":\"\"}",
+        "12-31 00:58:08.338 23775 23775 I RelaySpike: interactive=false idle=false charging=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":356495188,\"bytesOut\":356495188,\"droppedChunks\":0,\"srtRetransmitted\":14345,\"srtSendDropped\":37,\"error\":\"\"}",
+        "12-31 00:58:38.373 23775 23775 I RelaySpike: interactive=false idle=false charging=true {\"running\":true,\"rtsp\":\"playing\",\"srt\":\"connected\",\"rtspConnects\":1,\"srtConnects\":1,\"bytesIn\":362559316,\"bytesOut\":362559316,\"droppedChunks\":0,\"srtRetransmitted\":14609,\"srtSendDropped\":37,\"error\":\"\"}"
+      ]
+    }
+  ]
+}

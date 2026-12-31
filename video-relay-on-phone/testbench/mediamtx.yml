@@ -1,0 +1,22 @@
+# MediaMTX 1.22.1 on the test server. Replace the three REPLACE_ values with random strings.
+rtspAddress: 127.0.0.1:18654
+rtspTransports: [tcp]
+rtmp: false
+hls: false
+webrtc: false
+moq: false
+srtAddress: :8890
+authInternalUsers:
+  - user: publisher
+    pass: REPLACE_PUBLISH_PASSWORD
+    permissions:
+      - action: publish
+  - user: reader
+    pass: REPLACE_READ_PASSWORD
+    permissions:
+      - action: read
+paths:
+  ios:
+    srtPublishPassphrase: REPLACE_SRT_PASSPHRASE
+  android:
+    srtPublishPassphrase: REPLACE_SRT_PASSPHRASE
